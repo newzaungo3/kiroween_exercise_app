@@ -7,6 +7,7 @@ import type {
   ProgressSnapshot,
   RecordResult,
   SaveCheckpointResult,
+  SoundSettingChange,
   UnlockRequest,
   UnlockResult,
   WorkoutRecord,
@@ -45,6 +46,8 @@ export interface ProgressApi {
   readonly equipColor: (id: string | null) => EquipResult;
   readonly setAccessoryEquipped: (id: string, equipped: boolean) => EquipResult;
   readonly setCoachName: (text: string) => CoachNameResult;
+  /** Stores the Sound_Setting. */
+  readonly setSoundOn: (on: boolean) => SoundSettingChange;
 }
 
 export function useProgress(): ProgressApi {
@@ -86,6 +89,10 @@ export function useProgress(): ProgressApi {
     (text: string): CoachNameResult => getPageStore().setCoachName(text),
     [],
   );
+  const setSoundOn = useCallback(
+    (on: boolean): SoundSettingChange => getPageStore().setSoundOn(on),
+    [],
+  );
 
   return useMemo(
     () => ({
@@ -99,6 +106,7 @@ export function useProgress(): ProgressApi {
       equipColor,
       setAccessoryEquipped,
       setCoachName,
+      setSoundOn,
     }),
     [
       snapshot,
@@ -111,6 +119,7 @@ export function useProgress(): ProgressApi {
       equipColor,
       setAccessoryEquipped,
       setCoachName,
+      setSoundOn,
     ],
   );
 }

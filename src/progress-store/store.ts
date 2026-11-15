@@ -11,6 +11,7 @@ import {
   unlock,
   withCheckpoint,
   withoutCheckpoint,
+  withSoundOn,
 } from './rules';
 import type { WorkoutCheckpoint } from '@/workout-engine';
 import {
@@ -22,6 +23,7 @@ import {
   type ProgressStore,
   type RecordResult,
   type SaveCheckpointResult,
+  type SoundSettingChange,
   type StorageAdapter,
   type UnlockRequest,
   type UnlockResult,
@@ -70,6 +72,7 @@ export function createProgressStore(storage: StorageAdapter): ProgressStore {
       snapshot.welcomeGiftGranted === data.welcomeGiftGranted &&
       snapshot.history.length === data.history.length &&
       snapshot.persistent === persistent &&
+      snapshot.soundOn === data.settings.soundOn &&
       JSON.stringify(snapshot.checkpoint) === JSON.stringify(data.checkpoint) &&
       JSON.stringify(snapshot.unlocks) === JSON.stringify(data.unlocks) &&
       JSON.stringify(snapshot.coach) === JSON.stringify(data.coach)
@@ -210,6 +213,16 @@ export function createProgressStore(storage: StorageAdapter): ProgressStore {
         commit(next.data);
       }
       return { saved: true, name: next.name };
+    },
+
+    setSoundOn(on: boolean): SoundSettingChange {
+      const next = withSoundOn(load(), on);
+      if (typeof next === 'string') {
+        if (refresh()) notify();
+        return { changed: false, reason: next };
+      }
+      commit(next);
+      return { changed: true, soundOn: next.settings.soundOn };
     },
 
     subscribe(listener: () => void): () => void {

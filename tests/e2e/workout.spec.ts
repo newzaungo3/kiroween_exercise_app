@@ -5,7 +5,7 @@ import { storageKey } from '@/progress-store';
 import { safetyMessage } from '@/ui/crypt/labels';
 import { lengthLabel, routinePath, workoutPath } from '@/ui/routines/labels';
 import { format, locales } from '@/ui/strings';
-import { buildSetSlots, completionBonus } from '@/workout-engine';
+import { buildSetSlots, candyPerSet, completionBonus } from '@/workout-engine';
 
 import {
   confirmCurrentSet,
@@ -222,12 +222,17 @@ test.describe('Workout screen', () => {
     for (const [index, slot] of slots.entries()) {
       const entry = entryById(slot.entryId);
       await expect(setHeading(page, entry)).toBeVisible();
+      const setText = format('workout.announce.set', {
+        number: String(slot.setNumber),
+        count: String(slot.setCount),
+        exercise: en[entry.nameId],
+      });
+      // A Set that follows a confirm with no Rest carries the Candy gained (Requirement 4.1).
+      const followsConfirmWithoutRest = index > 0 && slotAt(index - 1).restSeconds === 0;
       await expect(liveRegion(page)).toHaveText(
-        format('workout.announce.set', {
-          number: String(slot.setNumber),
-          count: String(slot.setCount),
-          exercise: en[entry.nameId],
-        }),
+        followsConfirmWithoutRest
+          ? format('workout.announce.candy', { candy: String(candyPerSet), next: setText })
+          : setText,
       );
       announcements.push((await liveRegion(page).textContent()) ?? '');
       await expectNoPerfectForm(page);
@@ -245,14 +250,24 @@ test.describe('Workout screen', () => {
         await expect(restHeading(page)).toBeVisible();
         const nextEntry = entryById(slotAt(index + 1).entryId);
         await expect(liveRegion(page)).toHaveText(
-          format('workout.announce.rest', { exercise: en[nextEntry.nameId] }),
+          format('workout.announce.candy', {
+            candy: String(candyPerSet),
+            next: format('workout.announce.rest', { exercise: en[nextEntry.nameId] }),
+          }),
         );
         await page.clock.fastForward(slot.restSeconds * 1_000 + marginMs);
       }
     }
 
     await expect(summaryHeading(page)).toBeVisible();
-    await expect(liveRegion(page)).toHaveText(en['workout.announce.summary']);
+    // Every Set was confirmed, so the final announcement carries the Candy gained and the bonus.
+    await expect(liveRegion(page)).toHaveText(
+      format('workout.announce.candyBonus', {
+        candy: String(candyPerSet),
+        bonus: String(completionBonus),
+        next: en['workout.announce.summary'],
+      }),
+    );
     expect(new Set(announcements).size).toBe(totalSets);
 
     await expect(
@@ -274,7 +289,10 @@ test.describe('Workout screen', () => {
       page.getByText(format('summary.candy', { candy: String(candyTotal) }), { exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByText(format('summary.bonus', { bonus: String(completionBonus) }), { exact: true }),
+      page.locator('[data-bonus-moment]').getByText(
+        format('summary.bonusMoment', { bonus: String(completionBonus) }),
+        { exact: true },
+      ),
     ).toBeVisible();
     await expect(
       page.getByRole('link', { name: en['summary.backToRoutine'], exact: true }),

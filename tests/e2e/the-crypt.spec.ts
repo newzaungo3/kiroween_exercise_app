@@ -462,7 +462,7 @@ test.describe('storage', () => {
     expect(await readProgressText(page)).toBe(before);
   });
 
-  test('a version 2 text keeps its Candy, history and checkpoint offer and is stored as version 3 after the first change', async ({ page }) => {
+  test('a version 2 text keeps its Candy, history and checkpoint offer and is stored as version 4 after the first change', async ({ page }) => {
     const record: WorkoutRecord = {
       id: `${routine.id}:1`,
       routineId: routine.id,

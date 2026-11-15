@@ -24,6 +24,8 @@ import type {
   MemoryStorage,
   ProgressData,
   SaveCheckpointResult,
+  SettingsData,
+  SoundSettingChange,
   ProgressSnapshot,
   ProgressStore,
   RecordResult,
@@ -68,9 +70,12 @@ export const checkpointArbitrary: fc.Arbitrary<WorkoutCheckpoint> = unfinishedWo
 /** The default Coach_Customisation: default name and color, no Accessory. */
 export const defaultCoachData: CoachCustomisation = { name: null, color: null, accessories: [] };
 
+/** The default settings: sound off. */
+export const defaultSettingsData: SettingsData = { soundOn: false };
+
 /**
- * ProgressData at the current Schema_Version (3): no checkpoint, no Unlocks and
- * the default Coach_Customisation unless the fields say otherwise.
+ * ProgressData at the current Schema_Version (4): no checkpoint, no Unlocks,
+ * the default Coach_Customisation and sound off unless the fields say otherwise.
  */
 export function progressDataOf(
   fields: Partial<Omit<ProgressData, 'schemaVersion'>> = {},
@@ -83,6 +88,7 @@ export function progressDataOf(
     checkpoint: null,
     unlocks: [],
     coach: defaultCoachData,
+    settings: defaultSettingsData,
     ...fields,
   } as ProgressData;
 }
@@ -255,8 +261,19 @@ export const junkCoachArbitrary: fc.Arbitrary<Record<string, unknown>> = fc
     }),
   );
 
-/** Valid Schema_Version 3 data: Unlocks, a Coach_Customisation that agrees with them, a checkpoint or null. */
-export const v3DataArbitrary: fc.Arbitrary<ProgressData> = fc
+/** Version 3 data: Unlocks and a Coach_Customisation, no `settings` member. */
+export interface V3Data {
+  readonly schemaVersion: 3;
+  readonly candy: number;
+  readonly welcomeGiftGranted: boolean;
+  readonly history: readonly WorkoutRecord[];
+  readonly checkpoint: WorkoutCheckpoint | null;
+  readonly unlocks: readonly UnlockRecord[];
+  readonly coach: CoachCustomisation;
+}
+
+/** The members shared by versions 3 and 4, with a Coach_Customisation that agrees with the Unlocks. */
+const sharedMembersArbitrary = fc
   .record({
     candy: fc.integer({ min: 0, max: 1_000_000 }),
     welcomeGiftGranted: fc.boolean(),
@@ -270,11 +287,41 @@ export const v3DataArbitrary: fc.Arbitrary<ProgressData> = fc
     const accessories = coach.accessories.filter(
       (id, index, all) => owned.includes(id) && all.indexOf(id) === index,
     );
-    return progressDataOf({ ...rest, unlocks, coach: { ...coach, accessories } });
+    return { ...rest, unlocks, coach: { ...coach, accessories } };
   });
 
+/** Valid Schema_Version 3 data (no `settings`). */
+export const v3DataArbitrary: fc.Arbitrary<V3Data> = sharedMembersArbitrary.map((members) => ({
+  schemaVersion: 3 as const,
+  ...members,
+}));
+
 /** Stored text of valid version 3 data. */
-export const v3TextArbitrary: fc.Arbitrary<string> = v3DataArbitrary.map(storedTextOf);
+export const v3TextArbitrary: fc.Arbitrary<string> = v3DataArbitrary.map((data) =>
+  JSON.stringify(data),
+);
+
+/** A valid `settings` member. */
+export const settingsDataArbitrary: fc.Arbitrary<SettingsData> = fc.record({
+  soundOn: fc.boolean(),
+});
+
+/**
+ * A damaged `settings` value: not a plain object, or a `soundOn` that is missing or
+ * not a boolean. The codec reads each as sound off.
+ */
+export const damagedSettingsArbitrary: fc.Arbitrary<unknown> = fc.oneof(
+  fc.constantFrom<unknown>(null, [], 1, 'on', {}, { soundOn: 'true' }, { soundOn: null }),
+  fc.constantFrom<unknown>(0, true, false, '', [true], { soundon: true }, { soundOn: 1 }),
+);
+
+/** Valid Schema_Version 4 data: the version 3 members and a `settings` member. */
+export const v4DataArbitrary: fc.Arbitrary<ProgressData> = fc
+  .tuple(sharedMembersArbitrary, settingsDataArbitrary)
+  .map(([members, settings]) => progressDataOf({ ...members, settings }));
+
+/** Stored text of valid version 4 data. */
+export const v4TextArbitrary: fc.Arbitrary<string> = v4DataArbitrary.map(storedTextOf);
 
 /** Text for the Coach name operation: names, damaged names and random strings. */
 const coachNameTextArbitrary: fc.Arbitrary<string> = fc.oneof(
@@ -302,6 +349,8 @@ export type Operation =
   | { readonly kind: 'equipColor'; readonly id: string | null }
   | { readonly kind: 'setAccessoryEquipped'; readonly id: string; readonly equipped: boolean }
   | { readonly kind: 'setCoachName'; readonly text: string }
+  /** `value` is `unknown` because the store must also handle a non-boolean from an untyped caller. */
+  | { readonly kind: 'setSoundOn'; readonly value: unknown }
   | { readonly kind: 'reload' };
 
 /** An id to equip: shipped, random valid or malformed. */
@@ -319,6 +368,8 @@ export const operationArbitrary: fc.Arbitrary<Operation> = fc.oneof(
     .record({ id: equipIdArbitrary, equipped: fc.boolean() })
     .map<Operation>(({ id, equipped }) => ({ kind: 'setAccessoryEquipped', id, equipped })),
   coachNameTextArbitrary.map<Operation>((text) => ({ kind: 'setCoachName', text })),
+  fc.boolean().map<Operation>((value) => ({ kind: 'setSoundOn', value })),
+  fc.anything().map<Operation>((value) => ({ kind: 'setSoundOn', value })),
   fc.constant<Operation>({ kind: 'grant' }),
   fc.constant<Operation>({ kind: 'reload' }),
   fc.constant<Operation>({ kind: 'clearCheckpoint' }),
@@ -355,6 +406,8 @@ export interface Model {
   /** Oldest first. The balance is gift + earned - spent, with spent the sum of `candySpent`. */
   readonly unlocks: readonly UnlockRecord[];
   readonly coach: CoachCustomisation;
+  /** The last accepted setSoundOn value; false by default. */
+  readonly soundOn: boolean;
 }
 
 export const emptyModel: Model = {
@@ -364,6 +417,7 @@ export const emptyModel: Model = {
   checkpoint: null,
   unlocks: [],
   coach: defaultCoachData,
+  soundOn: false,
 };
 
 /** The Candy spent on Unlocks in the model. */
@@ -439,6 +493,8 @@ export function stepModel(model: Model, operation: Operation): Model {
       if (name === 'invalid') return model;
       return { ...model, coach: { ...model.coach, name } };
     }
+    case 'setSoundOn':
+      return typeof operation.value === 'boolean' ? { ...model, soundOn: operation.value } : model;
     case 'reload':
       return model;
     case 'grant':
@@ -534,6 +590,7 @@ export type StepResult =
   | { readonly kind: 'equipColor'; readonly result: EquipResult }
   | { readonly kind: 'setAccessoryEquipped'; readonly result: EquipResult }
   | { readonly kind: 'setCoachName'; readonly result: CoachNameResult }
+  | { readonly kind: 'setSoundOn'; readonly result: SoundSettingChange }
   | { readonly kind: 'reload' };
 
 export interface StepOutcome {
@@ -592,6 +649,13 @@ export function runOperations(
         break;
       case 'setCoachName':
         result = { kind: 'setCoachName', result: store.setCoachName(operation.text) };
+        break;
+      case 'setSoundOn':
+        result = {
+          kind: 'setSoundOn',
+          // The value may be a non-boolean: the store must call it invalid.
+          result: store.setSoundOn(operation.value as boolean),
+        };
         break;
       case 'reload':
         store = createProgressStore(adapter);

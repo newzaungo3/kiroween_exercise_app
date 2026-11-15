@@ -43,6 +43,8 @@ function apply(store: ProgressStore, operation: Operation): unknown {
     return store.setAccessoryEquipped(operation.id, operation.equipped);
   }
   if (operation.kind === 'setCoachName') return store.setCoachName(operation.text);
+  // The value may be a non-boolean: the store must call it invalid.
+  if (operation.kind === 'setSoundOn') return store.setSoundOn(operation.value as boolean);
   return undefined;
 }
 
@@ -55,6 +57,7 @@ function expectSnapshotMatches(snapshot: ProgressSnapshot, model: Model): void {
   expect(snapshot.checkpoint).toEqual(model.checkpoint);
   expect(snapshot.unlocks).toEqual(model.unlocks);
   expect(snapshot.coach).toEqual(model.coach);
+  expect(snapshot.soundOn).toBe(model.soundOn);
   expect(snapshot.totalCandySpent).toBe(modelTotalCandySpent(model));
   expect(snapshot.candyBalance).toBe(
     (model.welcomeGiftGranted ? welcomeGiftCandy : 0) +
@@ -69,7 +72,7 @@ describe('memory-only modes', () => {
   it('keeps the Candy rules and writes nothing it must not in memory-only modes', () => {
     const scenario = fc.record({
       mode: fc.constantFrom<'newer' | FailureMode>('newer', 'read', 'write', 'both'),
-      version: fc.integer({ min: 4, max: 1_000_000 }),
+      version: fc.integer({ min: 5, max: 1_000_000 }),
       extra: fc.string({ maxLength: 12 }),
       operations: changeSequenceArbitrary,
     });
@@ -111,7 +114,7 @@ describe('memory-only modes', () => {
   it('keeps the model, checkpoint, Unlocks, Coach and Persistent_Flag in memory-only modes', () => {
     const scenario = fc.record({
       mode: fc.constantFrom<'newer' | 'write' | 'both'>('newer', 'write', 'both'),
-      version: fc.integer({ min: 4, max: 1_000_000 }),
+      version: fc.integer({ min: 5, max: 1_000_000 }),
       operations: changeSequenceArbitrary,
     });
     fc.assert(
@@ -151,7 +154,7 @@ describe('memory-only modes', () => {
   });
 
   it('a checkpoint is never written over newer data', () => {
-    const text = JSON.stringify({ schemaVersion: 4, candy: 99 });
+    const text = JSON.stringify({ schemaVersion: 5, candy: 99 });
     const adapter = createSpyAdapter({ [storageKey]: text });
     const store = createProgressStore(adapter);
     const checkpoint = fc.sample(checkpointArbitrary, 1)[0]!;
@@ -181,7 +184,7 @@ describe('memory-only modes', () => {
   });
 
   it('data from a newer schema version is never overwritten', () => {
-    const text = JSON.stringify({ schemaVersion: 4, candy: 99, unlocks: ['witch-hat'] });
+    const text = JSON.stringify({ schemaVersion: 5, candy: 99, unlocks: ['witch-hat'] });
     const adapter = createSpyAdapter({ [storageKey]: text });
     const store = createProgressStore(adapter);
     store.grantWelcomeGift();

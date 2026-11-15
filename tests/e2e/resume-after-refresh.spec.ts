@@ -421,7 +421,7 @@ test.describe('saving the checkpoint', () => {
 // --- migration and bad data ------------------------------------------------------
 
 test.describe('stored data', () => {
-  test('a version 1 text keeps its Candy and history and is stored as version 3 after the first change', async ({
+  test('a version 1 text keeps its Candy and history and is stored as version 4 after the first change', async ({
     page,
   }) => {
     const history = [record(Date.parse('2026-11-19T09:00:00Z'), 'completed', fullCandy)];
@@ -434,7 +434,7 @@ test.describe('stored data', () => {
     await page.goto(routinePath);
     await expect(startButton(page)).toBeVisible();
     await startWorkout(page);
-    await expect.poll(async () => ((await readProgress(page)) as { schemaVersion: number }).schemaVersion).toBe(3);
+    await expect.poll(async () => ((await readProgress(page)) as { schemaVersion: number }).schemaVersion).toBe(4);
     const stored = (await readProgress(page)) as { candy: number; history: unknown[] };
     expect(stored.candy).toBe(30);
     expect(stored.history).toEqual(history);

@@ -19,7 +19,10 @@ import type { SummaryView, WorkoutCheckpoint, WorkoutView } from '@/workout-engi
 
 import { exerciseName } from '../exercises/labels';
 import { routineName } from '../routines/labels';
+import { useSoundPlayer } from '../sound/useSoundPlayer';
 import { format, t } from '../strings';
+import { BurstLayer } from './CandyBurst';
+import { candyAnnouncement } from './celebration';
 import { CoachViewer } from './CoachViewer';
 import { ConfirmDialog } from './ConfirmDialog';
 import { dialogApplies } from './dialogs';
@@ -28,9 +31,20 @@ import { PausedPanel } from './PausedPanel';
 import { PreparingPanel } from './PreparingPanel';
 import { RestPanel } from './RestPanel';
 import { SetPanel } from './SetPanel';
+import { SoundToggle } from './SoundToggle';
 import { SummaryPanel } from './SummaryPanel';
+import { useBonusMoment } from './useBonusMoment';
+import { useCelebration } from './useCelebration';
 import { useWorkoutRun } from './useWorkoutRun';
 import styles from './WorkoutScreen.module.css';
+
+/** The Sound_Setting as the caller stores it; the Workout_Screen imports no Progress code. */
+export interface WorkoutSound {
+  readonly on: boolean;
+  /** False when the Progress_Store works in memory only. */
+  readonly persistent: boolean;
+  readonly onChange: (on: boolean) => void;
+}
 
 export interface WorkoutScreenProps {
   readonly routine: RoutineEntry;
@@ -46,6 +60,8 @@ export interface WorkoutScreenProps {
   readonly appearance?: CoachAppearance;
   /** The stored Coach name for the Safety_Message; null or absent gives the default. */
   readonly coachName?: string | null;
+  /** The Sound_Setting; absent shows no Sound_Toggle and plays nothing. */
+  readonly sound?: WorkoutSound;
 }
 
 interface OpenDialog {
@@ -76,6 +92,7 @@ export function WorkoutScreen({
   onCheckpoint,
   appearance,
   coachName = null,
+  sound,
 }: WorkoutScreenProps) {
   const {
     view,
@@ -93,6 +110,10 @@ export function WorkoutScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shownKey = useRef<string | null>(null);
   const key = panelKey(view);
+  const soundOn = sound?.on ?? false;
+  const player = useSoundPlayer(soundOn);
+  const { burst, note } = useCelebration(view, key, player);
+  const bonusMoment = useBonusMoment(view, player, soundOn);
 
   const [repsDraft, setRepsDraft] = useState<{ position: number; text: string } | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
@@ -237,6 +258,7 @@ export function WorkoutScreen({
         slots={slots}
         headingRef={headingRef}
         balance={recordedBalance}
+        bonusMoment={bonusMoment}
       />
     );
   }
@@ -245,14 +267,23 @@ export function WorkoutScreen({
 
   return (
     <>
-      <h1 className={styles.title}>{routineName(routine)}</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>{routineName(routine)}</h1>
+        {sound !== undefined ? <SoundToggle on={sound.on} onChange={sound.onChange} /> : null}
+      </header>
+      {sound !== undefined && !sound.persistent ? (
+        <p className={styles.unavailable}>{t('progress.unavailable')}</p>
+      ) : null}
       <div role="status" className={styles.visuallyHidden}>
-        {announcement}
+        {candyAnnouncement(note, key, announcement)}
       </div>
       {viewerEntry !== null ? (
         <CoachViewer key={viewerEntry.id} exercise={viewerEntry} hold={hold} appearance={appearance} />
       ) : null}
-      {panel}
+      <div className={styles.panelArea}>
+        {panel}
+        <BurstLayer burst={burst} />
+      </div>
       {dialog !== null && dialogOpen ? (
         <ConfirmDialog
           key={dialog.kind}

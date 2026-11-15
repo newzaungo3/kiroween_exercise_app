@@ -336,7 +336,14 @@ test.describe('skipping a Set', () => {
     await completeWorkout(page, routine, [0]);
 
     await expect(summaryHeading(page, 'summary.heading')).toBeVisible();
-    await expect(liveRegion(page)).toHaveText(en['workout.announce.summary']);
+    // The last Set was confirmed (the first was skipped), so the Candy gained comes first;
+    // there is no Completion_Bonus for a partial Workout.
+    await expect(liveRegion(page)).toHaveText(
+      format('workout.announce.candy', {
+        candy: String(candyPerSet),
+        next: en['workout.announce.summary'],
+      }),
+    );
     await expect(
       page.getByText(format('summary.outcome', { outcome: en['summary.outcome.partial'] }), { exact: true }),
     ).toBeVisible();
@@ -347,7 +354,7 @@ test.describe('skipping a Set', () => {
       candy: (totalSets - 1) * candyPerSet,
     });
     await expect(page.getByText(format('summary.noBonus', { bonus }), { exact: true })).toBeVisible();
-    await expect(page.getByText(format('summary.bonus', { bonus }), { exact: true })).toHaveCount(0);
+    await expect(page.locator('[data-bonus-moment]')).toHaveCount(0);
 
     const skippedLine = format('summary.set.line', {
       exercise: en[firstEntry.nameId],
@@ -522,7 +529,7 @@ test.describe('quitting', () => {
       notReached: totalSets - 3,
       candy: 3 * candyPerSet,
     });
-    await expect(page.getByText(format('summary.bonus', { bonus }), { exact: true })).toHaveCount(0);
+    await expect(page.locator('[data-bonus-moment]')).toHaveCount(0);
     await expect(page.getByText(format('summary.noBonus', { bonus }), { exact: true })).toBeVisible();
     await expect(
       page.locator('ol').getByRole('listitem').filter({ hasText: en['summary.result.notReached'] }),

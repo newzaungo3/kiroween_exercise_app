@@ -108,7 +108,7 @@ function record(id: string, finishedAt: number, outcome: string, candyEarned: nu
   return { id, routineId, finishedAt, outcome, candyEarned };
 }
 
-/** Full version 3 text (with `unlocks` and `coach`); `version` seeds a newer text. */
+/** Full version 4 text (with `unlocks`, `coach` and `settings`); `version` seeds a newer text. */
 function progressText(candy: number, history: readonly unknown[], version: number = schemaVersion): string {
   return fullProgressText({ candy, history: history as readonly WorkoutRecord[] }, version);
 }
@@ -153,7 +153,7 @@ test.describe('the Welcome gift', () => {
     await expect(page.getByText(giftText, { exact: true })).toBeVisible();
 
     const stored = (await readProgress(page)) as { schemaVersion: number; welcomeGiftGranted: boolean };
-    expect(stored.schemaVersion).toBe(3);
+    expect(stored.schemaVersion).toBe(4);
     expect(stored.schemaVersion).toBe(schemaVersion);
     expect(stored.welcomeGiftGranted).toBe(true);
 
@@ -171,7 +171,7 @@ test.describe('the Welcome gift', () => {
     await expect(page.getByText(en['progress.unavailable'], { exact: true })).toHaveCount(0);
   });
 
-  test('seeded schemaVersion 4 is left untouched and the not-persistent text shows', async ({ page }) => {
+  test('seeded schemaVersion 5 is left untouched and the not-persistent text shows', async ({ page }) => {
     await installClock(page);
     const text = progressText(99, [], schemaVersion + 1);
     await seedProgress(page, text);

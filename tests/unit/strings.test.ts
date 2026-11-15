@@ -271,6 +271,35 @@ describe('Strings_Module', () => {
     expect(t('workout.paused.restored')).toContain('The time you were away does not count');
   });
 
+  it('every new candy-burst-and-sound identifier is non-blank', () => {
+    const ids = [
+      'workout.burst.candy',
+      'workout.announce.candy',
+      'workout.announce.candyBonus',
+      'summary.bonusMoment',
+      'workout.sound.name',
+      'workout.sound.on',
+      'workout.sound.off',
+    ] as const;
+
+    for (const id of ids) {
+      expect({ id, blank: t(id).trim() === '' }).toEqual({ id, blank: false });
+    }
+  });
+
+  it('the candy-burst-and-sound templates contain no digit', () => {
+    const ids = [
+      'workout.burst.candy',
+      'workout.announce.candy',
+      'workout.announce.candyBonus',
+      'summary.bonusMoment',
+    ] as const;
+
+    for (const id of ids) {
+      expect({ id, hasDigit: /\d/.test(t(id)) }).toEqual({ id, hasDigit: false });
+    }
+  });
+
   it('every registered Locale keeps the English placeholders', () => {
     // Same placeholder syntax that format() replaces.
     const placeholdersOf = (text: string): string[] =>

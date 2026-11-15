@@ -7,6 +7,7 @@ import {
   type CoachCustomisation,
   type ProgressData,
   type ProgressSnapshot,
+  type SettingsData,
   type UnlockRecord,
   type UnlockRequest,
   type WorkoutRecord,
@@ -25,6 +26,8 @@ const maxFinishedAt = 8_640_000_000_000_000;
 
 export const defaultCoach: CoachCustomisation = { name: null, color: null, accessories: [] };
 
+export const defaultSettings: SettingsData = { soundOn: false };
+
 export const emptyProgress: ProgressData = {
   schemaVersion,
   candy: 0,
@@ -33,7 +36,18 @@ export const emptyProgress: ProgressData = {
   checkpoint: null,
   unlocks: [],
   coach: defaultCoach,
+  settings: defaultSettings,
 };
+
+/** New data with the Sound_Setting, or 'unchanged', or 'invalid' for a non-boolean. */
+export function withSoundOn(
+  data: ProgressData,
+  on: unknown,
+): ProgressData | 'unchanged' | 'invalid' {
+  if (typeof on !== 'boolean') return 'invalid';
+  if (data.settings.soundOn === on) return 'unchanged';
+  return carry(data, { settings: { ...data.settings, soundOn: on } });
+}
 
 const optionIdPattern = /^[a-z][a-z0-9-]{0,39}$/;
 
@@ -193,6 +207,7 @@ function carry(data: ProgressData, changes: Partial<ProgressData>): ProgressData
     history: [...data.history],
     unlocks: copyUnlocks(data.unlocks),
     coach: copyCoach(data.coach),
+    settings: { ...data.settings },
     ...changes,
   };
 }
@@ -279,6 +294,7 @@ export function snapshotOf(data: ProgressData, persistent: boolean): ProgressSna
     totalCandySpent: totalCandySpent(data),
     unlocks: copyUnlocks(data.unlocks),
     coach: copyCoach(data.coach),
+    soundOn: data.settings.soundOn,
     persistent,
     // Plain JSON-safe data: a round trip gives the caller a copy.
     checkpoint:

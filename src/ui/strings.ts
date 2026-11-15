@@ -220,7 +220,15 @@ const en = {
   'summary.setsSkipped': 'Sets skipped: {count}',
   'summary.activeTime': 'Active time: {time}',
   'summary.candy': 'Candy earned: {candy}',
-  'summary.bonus': 'That includes {bonus} Candy for finishing every Set.',
+  // Added by the candy-burst-and-sound ticket.
+  'workout.burst.candy': '+{candy}',
+  'workout.announce.candy': '{candy} Candy earned. {next}',
+  'workout.announce.candyBonus':
+    '{candy} Candy earned. Every Set confirmed, Cool-down included: {bonus} Candy bonus earned. {next}',
+  'summary.bonusMoment': 'You confirmed every Set, Cool-down included, and earned the {bonus} Candy bonus.',
+  'workout.sound.name': 'Sound effects',
+  'workout.sound.on': 'on',
+  'workout.sound.off': 'off',
   'summary.backToRoutine': 'Back to the Routine',
   'summary.heading.ended': 'Workout ended',
   'summary.outcome.partial': 'Partial',

@@ -1,6 +1,6 @@
 import type { WorkoutCheckpoint, WorkoutOutcome } from '@/workout-engine';
 
-export const schemaVersion = 3;
+export const schemaVersion = 4;
 export const welcomeGiftCandy = 15;
 /** The highest Price an Unlock request may carry. */
 export const maxUnlockPrice = 999;
@@ -37,9 +37,15 @@ export interface CoachCustomisation {
   readonly accessories: readonly string[];
 }
 
+/** The `settings` member of the Progress_Data. Later settings join it. */
+export interface SettingsData {
+  /** The Sound_Setting; off by default. */
+  readonly soundOn: boolean;
+}
+
 /** The JSON value under `storageKey`. Plain, JSON-safe data. */
 export interface ProgressData {
-  readonly schemaVersion: 3;
+  readonly schemaVersion: 4;
   readonly candy: number;
   readonly welcomeGiftGranted: boolean;
   /** Oldest first. */
@@ -49,6 +55,7 @@ export interface ProgressData {
   /** Oldest first; only ever grows. */
   readonly unlocks: readonly UnlockRecord[];
   readonly coach: CoachCustomisation;
+  readonly settings: SettingsData;
 }
 
 export interface ProgressSnapshot {
@@ -68,6 +75,8 @@ export interface ProgressSnapshot {
   readonly unlocks: readonly UnlockRecord[];
   /** A copy. */
   readonly coach: CoachCustomisation;
+  /** The Sound_Setting. */
+  readonly soundOn: boolean;
 }
 
 export interface UnlockRequest {
@@ -84,6 +93,10 @@ export type UnlockResult =
 export type EquipResult =
   | { readonly changed: true }
   | { readonly changed: false; readonly reason: 'unchanged' | 'invalid' | 'locked' };
+
+export type SoundSettingChange =
+  | { readonly changed: true; readonly soundOn: boolean }
+  | { readonly changed: false; readonly reason: 'unchanged' | 'invalid' };
 
 export type CoachNameResult =
   | { readonly saved: true; readonly name: string | null }
@@ -118,6 +131,8 @@ export interface ProgressStore {
   equipColor(id: string | null): EquipResult;
   setAccessoryEquipped(id: string, equipped: boolean): EquipResult;
   setCoachName(text: string): CoachNameResult;
+  /** Stores the Sound_Setting. Never throws; a non-boolean is 'invalid'. */
+  setSoundOn(on: boolean): SoundSettingChange;
   /** Returns the unsubscribe function. */
   subscribe(listener: () => void): () => void;
 }

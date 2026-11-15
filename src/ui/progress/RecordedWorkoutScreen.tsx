@@ -28,7 +28,14 @@ import { workoutRecordOf } from './workout-record';
 export function RecordedWorkoutScreen({ routine }: { readonly routine: RoutineEntry }) {
   const router = useRouter();
   const progress = useProgress();
-  const { snapshot, saveCheckpoint, clearCheckpoint, ensureWelcomeGift, finishWorkout } = progress;
+  const {
+    snapshot,
+    saveCheckpoint,
+    clearCheckpoint,
+    ensureWelcomeGift,
+    finishWorkout,
+    setSoundOn,
+  } = progress;
   const [locked, setLocked] = useState<GateLock | null>(null);
   const [discardedCandy, setDiscardedCandy] = useState<number | null>(null);
   const [balance, setBalance] = useState<number | null>(null);
@@ -43,6 +50,20 @@ export function RecordedWorkoutScreen({ routine }: { readonly routine: RoutineEn
   // eslint-disable-next-line react-hooks/exhaustive-deps -- lookKey is the value of look
   const appearance = useMemo(() => appearanceOf(look, { fetchAccessories: false }), [lookKey]);
   const coachName = snapshot?.coach.name ?? null;
+
+  // The Sound_Setting: off and persistent until the snapshot is read.
+  const soundOn = snapshot?.soundOn ?? false;
+  const soundPersistent = snapshot?.persistent ?? true;
+  const sound = useMemo(
+    () => ({
+      on: soundOn,
+      persistent: soundPersistent,
+      onChange: (on: boolean): void => {
+        setSoundOn(on);
+      },
+    }),
+    [soundOn, soundPersistent, setSoundOn],
+  );
 
   const gate = decideGate({
     snapshot,
@@ -143,6 +164,7 @@ export function RecordedWorkoutScreen({ routine }: { readonly routine: RoutineEn
         recordedBalance={balance}
         appearance={appearance}
         coachName={coachName}
+        sound={sound}
       />
     );
   }
@@ -159,6 +181,7 @@ export function RecordedWorkoutScreen({ routine }: { readonly routine: RoutineEn
         recordedBalance={balance}
         appearance={appearance}
         coachName={coachName}
+        sound={sound}
       />
     </>
   );

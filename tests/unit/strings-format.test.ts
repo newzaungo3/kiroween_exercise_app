@@ -49,7 +49,6 @@ const workoutTemplates: ReadonlyArray<readonly [TemplateId, readonly string[]]> 
   ['summary.setsSkipped', ['count']],
   ['summary.activeTime', ['time']],
   ['summary.candy', ['candy']],
-  ['summary.bonus', ['bonus']],
   // Added by the skip-pause-quit ticket.
   ['workout.skipSet.dialog.text', ['bonus']],
   ['workout.quit.dialog.text', ['bonus']],
@@ -85,6 +84,11 @@ const workoutTemplates: ReadonlyArray<readonly [TemplateId, readonly string[]]> 
   ['crypt.announce.equipped', ['option']],
   ['crypt.announce.unequipped', ['option']],
   ['crypt.announce.named', ['coach']],
+  // Added by the candy-burst-and-sound ticket.
+  ['workout.burst.candy', ['candy']],
+  ['workout.announce.candy', ['candy', 'next']],
+  ['workout.announce.candyBonus', ['candy', 'bonus', 'next']],
+  ['summary.bonusMoment', ['bonus']],
 ];
 
 // Values contain no `{`, so a replacement can never form a new placeholder.

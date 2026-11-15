@@ -22,6 +22,7 @@ import {
   modelTotalCandySpent,
   defaultCoachData,
   v2DataArbitrary,
+  v3DataArbitrary,
   operationSequenceArbitrary,
   runOperations,
 } from './support/progress';
@@ -177,6 +178,10 @@ function applyOperation(store: ProgressStore, operation: Operation): void {
     case 'setCoachName':
       store.setCoachName(operation.text);
       break;
+    case 'setSoundOn':
+      // The value may be a non-boolean: the store must call it invalid.
+      store.setSoundOn(operation.value as boolean);
+      break;
     case 'reload':
       break;
   }
@@ -200,6 +205,8 @@ function changesData(model: Model, operation: Operation): boolean {
         !model.recorded.some((entry) => entry.id === operation.record.id) ||
         model.checkpoint !== null
       );
+    case 'setSoundOn':
+      return stepModel(model, operation).soundOn !== model.soundOn;
     case 'unlock':
     case 'equipColor':
     case 'setAccessoryEquipped':
@@ -259,6 +266,7 @@ describe('Progress store: the Crypt operations', () => {
           // The snapshot agrees with the model.
           expect(after.unlocks).toEqual(next.unlocks);
           expect(after.coach).toEqual(next.coach);
+          expect(after.soundOn).toBe(next.soundOn);
           expect(after.candyBalance).toBe(next.candyBalance);
           expect(after.totalCandySpent).toBe(modelTotalCandySpent(next));
           expect(after.totalCandyEarned).toBe(
@@ -351,7 +359,7 @@ describe('Progress store: the checkpoint', () => {
     );
   });
 
-  it('a version 1 store writes nothing on load and writes version 3 on the first change', () => {
+  it('a version 1 store writes nothing on load and writes version 4 on the first change', () => {
     fc.assert(
       fc.property(v1DataArbitrary, (data) => {
         const text = JSON.stringify(data);
@@ -366,14 +374,14 @@ describe('Progress store: the checkpoint', () => {
           schemaVersion: number;
           candy: number;
         };
-        expect(stored.schemaVersion).toBe(3);
+        expect(stored.schemaVersion).toBe(4);
         expect(stored.candy).toBe(data.candy);
       }),
       { numRuns: 20 },
     );
   });
 
-  it('a version 2 store writes nothing on load and writes version 3 on the first change', () => {
+  it('a version 2 store writes nothing on load and writes version 4 on the first change', () => {
     fc.assert(
       fc.property(v2DataArbitrary, (data) => {
         const text = JSON.stringify(data);
@@ -391,10 +399,34 @@ describe('Progress store: the checkpoint', () => {
           unlocks: unknown[];
           coach: { name: string | null };
         };
-        expect(stored.schemaVersion).toBe(3);
+        expect(stored.schemaVersion).toBe(4);
         expect(stored.candy).toBe(data.candy);
         expect(stored.unlocks).toEqual([]);
         expect(stored.coach.name).toBe('Bonny');
+      }),
+      { numRuns: 20 },
+    );
+  });
+
+  it('a version 3 store writes nothing on load and writes version 4 on the first change', () => {
+    fc.assert(
+      fc.property(v3DataArbitrary, (data) => {
+        const text = JSON.stringify(data);
+        const adapter = createSpyAdapter({ [storageKey]: text });
+        const store = createProgressStore(adapter);
+        expect(adapter.setItemCalls()).toBe(0);
+        expect(adapter.backing.getItem(storageKey)).toBe(text);
+        expect(store.snapshot().soundOn).toBe(false);
+        store.setSoundOn(true);
+        expect(adapter.setItemCalls()).toBe(1);
+        const stored = JSON.parse(adapter.backing.getItem(storageKey) ?? '{}') as {
+          schemaVersion: number;
+          candy: number;
+          settings: { soundOn: boolean };
+        };
+        expect(stored.schemaVersion).toBe(4);
+        expect(stored.candy).toBe(data.candy);
+        expect(stored.settings).toEqual({ soundOn: true });
       }),
       { numRuns: 20 },
     );

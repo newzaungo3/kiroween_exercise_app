@@ -305,6 +305,7 @@ const writeOperationNames: readonly string[] = [
   'equipColor',
   'setAccessoryEquipped',
   'setCoachName',
+  'setSoundOn',
 ];
 
 const useProgressModule = 'src/ui/progress/useProgress';
@@ -559,6 +560,18 @@ describe('Progress_Store boundary scanner', () => {
       'unlock',
       'recordWorkout',
       'recordWorkout',
+    ]);
+  });
+
+  it('flags a setSoundOn call in a Read_Only_Bridge file', () => {
+    const fixture = lines(
+      'export function f(store: { setSoundOn(on: boolean): void }) {',
+      '  store.setSoundOn(true);',
+      '}',
+    );
+    expect(snippets(findReadOnlyBridgeViolations('src/ui/progress/useCoachLook.ts', fixture))).toEqual([
+      'setSoundOn',
+      'setSoundOn',
     ]);
   });
 

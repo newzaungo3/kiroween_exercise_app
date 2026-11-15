@@ -1,6 +1,8 @@
 import { normaliseCoachName } from './coach-name';
+import type { WorkoutCheckpoint } from '@/workout-engine';
 import {
   defaultCoach,
+  defaultSettings,
   isCheckpointEnvelope,
   isOptionId,
   isUnlockRecord,
@@ -10,6 +12,7 @@ import {
   schemaVersion,
   type CoachCustomisation,
   type ProgressData,
+  type SettingsData,
   type UnlockRecord,
   type WorkoutRecord,
 } from './types';
@@ -17,14 +20,18 @@ import {
 /*
  * Codec for the Progress_Data text. Version table:
  *   not an integer, or < 1   no data
- *   1                        core -> version 2 (checkpoint null) -> version 3
- *   2                        core + checkpoint rule -> version 3 (no unlocks, default Coach)
+ *   version > 4              newer (decided before any shape check)
+ *   1                        core -> checkpoint null, no unlocks, default Coach, sound off
+ *   2                        core + checkpoint rule -> no unlocks, default Coach, sound off
  *   3                        core + checkpoint rule + unlocks (missing, invalid or a repeated
  *                            id => no data) + coach (missing => no data; each member repaired
- *                            on its own)
- *   version > 3              newer (decided before any shape check)
+ *                            on its own) -> sound off
+ *   4                        the version 3 rules + settings (missing => no data; present but
+ *                            not a plain object, or soundOn missing or not a boolean => sound
+ *                            off, every other member kept)
  * The checkpoint rule: missing => no data, null => null, an envelope is kept, anything else =>
- * null while the core is kept. The next schema version adds one row here.
+ * null while the core is kept. Every stored version migrates to the current one. The next
+ * schema version adds one row here.
  */
 
 export type ParsedProgress =
@@ -106,6 +113,35 @@ function parseCoach(value: unknown, unlocks: readonly UnlockRecord[]): CoachCust
   return { name, color, accessories };
 }
 
+/** A plain object with a boolean `soundOn` is kept; anything else means sound off. */
+function parseSettings(value: unknown): SettingsData {
+  if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+    const { soundOn } = value as Record<string, unknown>;
+    if (typeof soundOn === 'boolean') return { soundOn };
+  }
+  return { ...defaultSettings };
+}
+
+interface V3Members {
+  readonly checkpoint: WorkoutCheckpoint | null;
+  readonly unlocks: UnlockRecord[];
+  readonly coach: CoachCustomisation;
+}
+
+/** The members version 3 and version 4 share. Null means no data. Written once. */
+function parseV3Members(object: Record<string, unknown>): V3Members | null {
+  const checkpoint = object.checkpoint;
+  if (checkpoint === undefined) return null;
+  const unlocks = parseUnlocks(object.unlocks);
+  if (unlocks === null) return null;
+  if (object.coach === undefined) return null;
+  return {
+    checkpoint: isCheckpointEnvelope(checkpoint) ? checkpoint : null,
+    unlocks,
+    coach: parseCoach(object.coach, unlocks),
+  };
+}
+
 /** Never throws. */
 export function parseProgress(text: string | null): ParsedProgress {
   if (text === null) return { kind: 'none' };
@@ -131,43 +167,45 @@ export function parseProgress(text: string | null): ParsedProgress {
     return {
       kind: 'data',
       data: {
-        schemaVersion: 3,
+        schemaVersion,
         ...core,
         checkpoint: null,
         unlocks: [],
         coach: { ...defaultCoach, accessories: [] },
+        settings: { ...defaultSettings },
       },
     };
   }
 
-  const checkpoint = object.checkpoint;
-  if (checkpoint === undefined) return { kind: 'none' };
-  const kept = isCheckpointEnvelope(checkpoint) ? checkpoint : null;
-
   if (version === 2) {
+    const checkpoint = object.checkpoint;
+    if (checkpoint === undefined) return { kind: 'none' };
     return {
       kind: 'data',
       data: {
-        schemaVersion: 3,
+        schemaVersion,
         ...core,
-        checkpoint: kept,
+        checkpoint: isCheckpointEnvelope(checkpoint) ? checkpoint : null,
         unlocks: [],
         coach: { ...defaultCoach, accessories: [] },
+        settings: { ...defaultSettings },
       },
     };
   }
 
-  const unlocks = parseUnlocks(object.unlocks);
-  if (unlocks === null) return { kind: 'none' };
-  if (object.coach === undefined) return { kind: 'none' };
+  const members = parseV3Members(object);
+  if (members === null) return { kind: 'none' };
+
+  if (version === 3) {
+    return {
+      kind: 'data',
+      data: { schemaVersion, ...core, ...members, settings: { ...defaultSettings } },
+    };
+  }
+
+  if (object.settings === undefined) return { kind: 'none' };
   return {
     kind: 'data',
-    data: {
-      schemaVersion: 3,
-      ...core,
-      checkpoint: kept,
-      unlocks,
-      coach: parseCoach(object.coach, unlocks),
-    },
+    data: { schemaVersion, ...core, ...members, settings: parseSettings(object.settings) },
   };
 }

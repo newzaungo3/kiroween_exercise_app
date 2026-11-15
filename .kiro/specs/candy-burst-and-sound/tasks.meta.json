@@ -1,0 +1,669 @@
+{
+  "pbtResults": {
+    "1.4 Update the codec tests with Properties 4 and 5": {
+      "status": "passed",
+      "lastRunTimestamp": 1794750370533
+    },
+    "1.5 Write the Sound_Setting store tests with Property 6": {
+      "status": "passed",
+      "lastRunTimestamp": 1794751372215
+    },
+    "3.6 Write the Bonus_Rule tests with Property 2": {
+      "status": "passed",
+      "lastRunTimestamp": 1794751441142
+    },
+    "3.5 Write the Burst_Rule tests with Property 1": {
+      "status": "passed",
+      "lastRunTimestamp": 1794751497138
+    },
+    "4.4 Write the celebration tests with Property 3": {
+      "status": "passed",
+      "lastRunTimestamp": 1794751627923
+    }
+  },
+  "executionHistory": {
+    "1.1 Update the types, the pure rules and the codec": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750007659
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750018460
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750108482
+      }
+    ],
+    "1.2 Add `setSoundOn` to the store": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750007799
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750114673
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750163279
+      }
+    ],
+    "1.3 Extend the test support in `tests/unit/support/progress.ts`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750007901
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750168521
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750256316
+      }
+    ],
+    "1.4 Update the codec tests with Properties 4 and 5": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750007981
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750262858
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751268810
+      }
+    ],
+    "1.5 Write the Sound_Setting store tests with Property 6": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008064
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750262944
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751281324
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751285341
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751387490
+      }
+    ],
+    "1.6 Update the earlier progress tests": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008154
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750263180
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751268932
+      }
+    ],
+    "2. Checkpoint - Progress_Store block": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008248
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794754003649
+      }
+    ],
+    "3.1 Add the strings and update the string tests": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008323
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750018577
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750108591
+      }
+    ],
+    "3.2 Create the Burst_Rule and the Bonus_Rule": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008399
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750115480
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750164071
+      }
+    ],
+    "3.3 Create the Celebration state": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008474
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750169074
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750255346
+      }
+    ],
+    "3.4 Create the celebration test support": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008558
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750263958
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751269574
+      }
+    ],
+    "3.5 Write the Burst_Rule tests with Property 1": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008636
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751393980
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751509032
+      }
+    ],
+    "3.6 Write the Bonus_Rule tests with Property 2": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008711
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751394090
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751509557
+      }
+    ],
+    "4.1 Create the clips constant and the Sound_Player": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008779
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750019104
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750109216
+      }
+    ],
+    "4.2 Create the browser Audio_Backend and `useSoundPlayer`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008858
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750116150
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750162479
+      }
+    ],
+    "4.3 Write the Sound_Player tests": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750008938
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751394192
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751510117
+      }
+    ],
+    "4.4 Write the celebration tests with Property 3": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009017
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751517524
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751647464
+      }
+    ],
+    "5. Checkpoint - Pure rules and sound block": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009102
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794754004210
+      }
+    ],
+    "6.1 Create `useReducedMotion`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009202
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750019575
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750109722
+      }
+    ],
+    "6.2 Create `useCelebration` and `useBonusMoment`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009292
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750264669
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751270350
+      }
+    ],
+    "7.1 Create the jack-o'-lantern, the Burst_Layer, the Bonus_Moment, the Sound_Toggle and their styles": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009372
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751394909
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751511169
+      }
+    ],
+    "8.1 Wire the celebration and the Sound_Toggle into the Workout_Screen": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009454
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751653340
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751790011
+      }
+    ],
+    "8.2 Show the Bonus_Moment on the Summary_Panel and retire `summary.bonus`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009529
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751517635
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751648520
+      }
+    ],
+    "8.3 Pass the Sound_Setting from the Recording_Bridge": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009606
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751795938
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751884488
+      }
+    ],
+    "9.1 Forbid `setSoundOn` in the Read_Only_Bridge scan": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009760
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751796736
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751885328
+      }
+    ],
+    "9.2 Add the celebration boundary scan": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009845
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751653938
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751790764
+      }
+    ],
+    "10.1 Write the Sound_Sources structure, the readme credits and the sound-assets checks (agent)": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750009920
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751797355
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751886130
+      }
+    ],
+    "10.2 Deliver the two CC0 Sound_Clips (Builder task, done by the user, not the agent)": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010011
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752474454
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752556911
+      }
+    ],
+    "11. Checkpoint - Unit suite": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010090
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794754004709
+      }
+    ],
+    "12.1 Update the E2E support and the earlier E2E specs this ticket changes": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010172
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751893033
+      },
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752213654
+      }
+    ],
+    "12.2 Add `tests/e2e/candy-burst-and-sound.spec.ts`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010254
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752567633
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752951881
+      }
+    ],
+    "13.1 Update `.kiro/steering/structure.md`": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010328
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752956449
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794753005705
+      }
+    ],
+    "14. Checkpoint - Final verification": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010402
+      },
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794753019114
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794753445547
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794754002923
+      }
+    ],
+    "15.1 Ask the user, then commit": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794750010472
+      },
+      {
+        "executionId": "b66e52cc-475e-4f75-97af-7a15a576ca73",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794754509860
+      }
+    ],
+    "6. Hooks": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751270504
+      }
+    ],
+    "1. Progress_Store: Schema_Version 4 and the Sound_Setting": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751387593
+      }
+    ],
+    "3. Strings and the pure celebration rules": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751509637
+      }
+    ],
+    "7. Components": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751511251
+      }
+    ],
+    "4. Sound": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751647565
+      }
+    ],
+    "8. Wiring": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751884593
+      }
+    ],
+    "9. Scans": [
+      {
+        "executionId": "46fdf6d8-f8a6-45a9-be37-b6c0143de61b",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794751885426
+      }
+    ],
+    "10. Sound assets": [
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752557019
+      }
+    ],
+    "12. E2E specs": [
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794752952036
+      }
+    ],
+    "13. Structure steering": [
+      {
+        "executionId": "63c04070-36e4-4dde-a058-c5619df3602c",
+        "chatSessionId": "sess_90154151-b01f-4987-9fe0-99ef6d87157c",
+        "timestamp": 1794753005803
+      }
+    ]
+  }
+}

@@ -21,19 +21,28 @@ import {
   v1TextArbitrary,
   v2TextArbitrary,
   v3DataArbitrary as rawV3DataArbitrary,
+  v4DataArbitrary as rawV4DataArbitrary,
 } from './support/progress';
 
 /**
- * Version 3 data whose equipped Coach color is not an Accessory id. The support arbitrary can
- * equip a color whose id is also an Unlocked Accessory; the codec rightly drops that color.
+ * A Coach color that is not an Unlocked Accessory id. The support arbitraries can equip a color
+ * whose id is also an Unlocked Accessory; the codec rightly drops that color.
  */
-const v3DataArbitrary: fc.Arbitrary<ProgressData> = rawV3DataArbitrary.map((data) => {
+function withoutAccessoryColor<T extends { unlocks: readonly { id: string; kind: string }[]; coach: { color: string | null } }>(
+  data: T,
+): T {
   const accessoryIds = data.unlocks.filter((e) => e.kind === 'accessory').map((e) => e.id);
   const color = data.coach.color;
   return color !== null && accessoryIds.includes(color)
     ? { ...data, coach: { ...data.coach, color: null } }
     : data;
-});
+}
+
+/** Valid version 4 data (with `settings`), codec-stable. */
+const v4DataArbitrary: fc.Arbitrary<ProgressData> = rawV4DataArbitrary.map(withoutAccessoryColor);
+
+/** Valid version 3 data (no `settings`), codec-stable. */
+const v3DataArbitrary = rawV3DataArbitrary.map(withoutAccessoryColor);
 
 const progressDataArbitrary: fc.Arbitrary<ProgressData> = fc
   .record({
@@ -150,11 +159,11 @@ describe('the Progress codec', () => {
     // Feature: candy-and-history, Property 1: Serialisation round trip
     // **Validates: Requirements 2.1, 2.8**
     fc.assert(
-      fc.property(v3DataArbitrary, (data) => {
+      fc.property(v4DataArbitrary, (data) => {
         const text = serialiseProgress(data);
         const parsed = parseProgress(text);
         expect(parsed).toEqual({ kind: 'data', data });
-        expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(3);
+        expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(4);
       }),
       { numRuns: 200 },
     );
@@ -175,18 +184,54 @@ describe('the Progress codec', () => {
     );
   });
 
-  it('the stored text carries the schema version 3', () => {
+  it('the stored text carries the schema version 4', () => {
     const text = storedTextOf(validData);
     expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(schemaVersion);
-    expect(schemaVersion).toBe(3);
+    expect(schemaVersion).toBe(4);
   });
 
-  it('version 4 parses as newer', () => {
-    const text = JSON.stringify({ schemaVersion: 4, anything: 'else' });
-    expect(parseProgress(text)).toEqual({ kind: 'newer', version: 4 });
+  it('version 5 and above parse as newer', () => {
+    for (const version of [5, 6, 100]) {
+      const text = JSON.stringify({ schemaVersion: version, anything: 'else' });
+      expect(parseProgress(text)).toEqual({ kind: 'newer', version });
+    }
   });
 
-  it('version 1 text chains to version 3', () => {
+  it('a version 4 text without settings is no data', () => {
+    const { settings: _settings, ...without } = validData;
+    expect(parseProgress(JSON.stringify(without))).toEqual({ kind: 'none' });
+  });
+
+  it('a damaged settings member gives sound off and keeps every other member', () => {
+    for (const settings of [null, [], 1, 'on', {}, { soundOn: 'true' }, { soundOn: null }]) {
+      const full = progressDataOf({ ...validData, candy: 77 });
+      const parsed = parseProgress(JSON.stringify({ ...full, settings }));
+      expect(parsed).toEqual({ kind: 'data', data: { ...full, settings: { soundOn: false } } });
+    }
+  });
+
+  it('a version 4 text breaking a version 3 member rule gets the version 3 outcome', () => {
+    const owned = { id: 'witch-hat', kind: 'accessory', candySpent: 15 };
+    const { checkpoint: _checkpoint, ...noCheckpoint } = validData;
+    const { unlocks: _unlocks, ...noUnlocks } = validData;
+    const { coach: _coach, ...noCoach } = validData;
+    expect(parseProgress(JSON.stringify(noCheckpoint))).toEqual({ kind: 'none' });
+    expect(parseProgress(JSON.stringify(noUnlocks))).toEqual({ kind: 'none' });
+    expect(parseProgress(JSON.stringify(noCoach))).toEqual({ kind: 'none' });
+    expect(parseProgress(JSON.stringify({ ...validData, unlocks: [owned, { ...owned }] }))).toEqual({
+      kind: 'none',
+    });
+    expect(parseProgress(JSON.stringify({ ...validData, checkpoint: { version: 1 } }))).toEqual({
+      kind: 'data',
+      data: validData,
+    });
+    expect(parseProgress(JSON.stringify({ ...validData, coach: 5 }))).toEqual({
+      kind: 'data',
+      data: validData,
+    });
+  });
+
+  it('version 1 text chains to version 4', () => {
     const { schemaVersion: _version, checkpoint: _checkpoint, ...core } = validData;
     const text = JSON.stringify({ schemaVersion: 1, ...core });
     expect(parseProgress(text)).toEqual({ kind: 'data', data: progressDataOf(core) });
@@ -235,18 +280,18 @@ describe('the Progress codec', () => {
     );
   });
 
-  it('a version 3 value with a checkpoint round trips through its text', () => {
-    // Feature: resume-after-refresh, Property 7: Version 3 serialisation round trip
+  it('a version 4 value with a checkpoint round trips through its text', () => {
+    // Feature: resume-after-refresh, Property 7: Serialisation round trip with a checkpoint
     // **Validates: Requirements 5.1, 5.10**
     fc.assert(
       fc.property(
-        v3DataArbitrary,
+        v4DataArbitrary,
         fc.option(checkpointArbitrary, { nil: null }),
         (data, checkpoint) => {
           const full = progressDataOf({ ...data, checkpoint });
           const text = storedTextOf(full);
           expect(parseProgress(text)).toEqual({ kind: 'data', data: full });
-          expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(3);
+          expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(4);
         },
       ),
       { numRuns: 200 },
@@ -285,47 +330,62 @@ describe('the Progress codec', () => {
     expect(parseProgress(JSON.stringify(bad))).toEqual({ kind: 'none' });
   });
 
-  it('migration from version 1 or 2 keeps Candy, history, gift and checkpoint', () => {
-    // Feature: the-crypt, Property 1: Migration keeps Candy, history, gift and checkpoint
-    // **Validates: Requirements 2.2, 2.3, 2.4, 2.9**
+  it('older progress migrates with sound off', () => {
+    // Feature: candy-burst-and-sound, Property 4: Older progress migrates with sound off
+    // **Validates: Requirements 7.2, 7.3, 7.5, 7.12**
+    const oldTextArbitrary = fc.oneof(
+      v1TextArbitrary,
+      v2TextArbitrary,
+      v3DataArbitrary.map((data) => JSON.stringify(data)),
+    );
     fc.assert(
-      fc.property(fc.oneof(v1TextArbitrary, v2TextArbitrary), (text) => {
-        const old = JSON.parse(text) as Omit<ProgressData, 'schemaVersion'> & { schemaVersion: number };
+      fc.property(oldTextArbitrary, (text) => {
+        const old = JSON.parse(text) as Omit<ProgressData, 'schemaVersion' | 'settings'> & {
+          schemaVersion: number;
+        };
         const checkpoint = old.schemaVersion === 1 ? null : old.checkpoint;
+        const unlocks = old.schemaVersion === 3 ? old.unlocks : [];
+        const coach = old.schemaVersion === 3 ? old.coach : defaultCoachData;
         expect(parseProgress(text)).toEqual({
           kind: 'data',
           data: {
-            schemaVersion: 3,
+            schemaVersion: 4,
             candy: old.candy,
             welcomeGiftGranted: old.welcomeGiftGranted,
             history: old.history,
             checkpoint,
-            unlocks: [],
-            coach: defaultCoachData,
+            unlocks,
+            coach,
+            settings: { soundOn: false },
           },
         });
         const adapter = createSpyAdapter({ [storageKey]: text });
         const snapshot = createProgressStore(adapter).snapshot();
+        expect(snapshot.soundOn).toBe(false);
         expect(snapshot.candyBalance).toBe(old.candy);
         expect(snapshot.welcomeGiftGranted).toBe(old.welcomeGiftGranted);
         expect(snapshot.history).toEqual([...old.history].reverse());
         expect(snapshot.checkpoint).toEqual(checkpoint);
-        expect(snapshot.unlocks).toEqual([]);
-        expect(snapshot.coach).toEqual(defaultCoachData);
+        expect(snapshot.unlocks).toEqual(unlocks);
+        expect(snapshot.coach).toEqual(coach);
         expect(adapter.setItemCalls()).toBe(0);
       }),
       { numRuns: 200 },
     );
   });
 
-  it('a version 3 value round trips through its text', () => {
-    // Feature: the-crypt, Property 2: Version 3 serialisation round trip
-    // **Validates: Requirements 2.1, 2.10**
+  it('version 4 progress round-trips', () => {
+    // Feature: candy-burst-and-sound, Property 5: Version 4 progress round-trips
+    // **Validates: Requirements 7.1, 7.4, 7.7, 7.8, 7.9, 7.10, 7.13**
     fc.assert(
-      fc.property(v3DataArbitrary, (data) => {
+      fc.property(v4DataArbitrary, (data) => {
         const text = serialiseProgress(data);
         expect(parseProgress(text)).toEqual({ kind: 'data', data });
-        expect((JSON.parse(text) as { schemaVersion: number }).schemaVersion).toBe(3);
+        const stored = JSON.parse(text) as { schemaVersion: number; settings: Record<string, unknown> };
+        expect(stored.schemaVersion).toBe(4);
+        expect(Object.keys(stored.settings)).toEqual(['soundOn']);
+        const snapshot = createProgressStore(createMemoryStorage({ [storageKey]: text })).snapshot();
+        expect(snapshot.soundOn).toBe(data.settings.soundOn);
       }),
       { numRuns: 200 },
     );
@@ -336,7 +396,7 @@ describe('the Progress codec', () => {
     // **Validates: Requirements 2.5, 2.6, 2.7, 2.8**
     const coachReplacement = fc.oneof(fc.jsonValue(), junkCoachArbitrary);
     fc.assert(
-      fc.property(v3DataArbitrary, coachReplacement, (data, replacement) => {
+      fc.property(v4DataArbitrary, coachReplacement, (data, replacement) => {
         const parsed = parseProgress(JSON.stringify({ ...data, coach: replacement }));
         expect(parsed.kind).toBe('data');
         if (parsed.kind !== 'data') return;
@@ -371,13 +431,13 @@ describe('the Progress codec', () => {
     );
   });
 
-  it('version 2 text parses as version 3 with no Unlocks and the default Coach', () => {
+  it('version 2 text parses as version 4 with no Unlocks, the default Coach and sound off', () => {
     const { schemaVersion: _version, unlocks: _unlocks, coach: _coach, ...core } = validData;
     const text = JSON.stringify({ schemaVersion: 2, ...core });
     expect(parseProgress(text)).toEqual({ kind: 'data', data: validData });
   });
 
-  it('a version 3 text without unlocks or coach is no data', () => {
+  it('a version 4 text without unlocks or coach is no data', () => {
     const { unlocks: _unlocks, ...withoutUnlocks } = validData;
     const { coach: _coach, ...withoutCoach } = validData;
     expect(parseProgress(JSON.stringify(withoutUnlocks))).toEqual({ kind: 'none' });

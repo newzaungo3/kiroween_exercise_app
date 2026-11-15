@@ -18,6 +18,8 @@ export type {
   ProgressStore,
   RecordResult,
   SaveCheckpointResult,
+  SettingsData,
+  SoundSettingChange,
   StorageAdapter,
   WorkoutRecord,
 } from './types';

@@ -10,7 +10,10 @@ import { exerciseName } from '../exercises/labels';
 import { routinePath } from '../routines/labels';
 import { format, t } from '../strings';
 import { formatElapsed } from './clock-text';
+import { BonusMoment } from './BonusMoment';
+import { bonusOf } from './bonus-rule';
 import styles from './Panels.module.css';
+import type { BonusMomentView } from './useBonusMoment';
 
 export interface SummaryPanelProps {
   readonly view: SummaryView;
@@ -23,11 +26,21 @@ export interface SummaryPanelProps {
   readonly headingRef?: Ref<HTMLHeadingElement>;
   /** The Candy balance after the Workout was recorded; nothing is shown when null or absent. */
   readonly balance?: number | null;
+  /** The Bonus_Moment stage from `useBonusMoment`; absent means the still form. */
+  readonly bonusMoment?: BonusMomentView | null;
 }
 
 /** End of the Workout. Shows no Viewer and says nothing about saving Candy. */
-export function SummaryPanel({ view, routine, slots, headingRef, balance }: SummaryPanelProps) {
+export function SummaryPanel({
+  view,
+  routine,
+  slots,
+  headingRef,
+  balance,
+  bonusMoment,
+}: SummaryPanelProps) {
   const bonus = String(completionBonus);
+  const earnedBonus = bonusOf(view);
   return (
     <section className={styles.panel} aria-labelledby="summary-heading">
       <h2 id="summary-heading" ref={headingRef} tabIndex={-1} className={styles.heading}>
@@ -45,8 +58,8 @@ export function SummaryPanel({ view, routine, slots, headingRef, balance }: Summ
         <li>{format('summary.activeTime', { time: formatElapsed(view.activeMs) })}</li>
         <li>{format('summary.candy', { candy: String(view.candyEarned) })}</li>
       </ul>
-      {view.outcome === 'completed' ? (
-        <p className={styles.text}>{format('summary.bonus', { bonus })}</p>
+      {earnedBonus !== null ? (
+        <BonusMoment bonus={earnedBonus} stage={bonusMoment?.stage ?? 'still'} />
       ) : (
         <p className={styles.text}>{format('summary.noBonus', { bonus })}</p>
       )}

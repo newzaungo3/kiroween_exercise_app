@@ -1,8 +1,9 @@
 /**
  * Helpers for the Progress_Store's one `localStorage` key and for the Candy
  * balance and History entries on screen. Names come from the English Locale.
- * Seeds are written at the exported schema version (3) with `unlocks` and
- * `coach`; `seedVersion1` and `seedVersion2` write the older texts.
+ * Seeds are written at the exported schema version (4) with `unlocks`,
+ * `coach` and `settings`; `seedVersion1`, `seedVersion2` and `seedVersion3`
+ * write the older texts.
  */
 import type { Locator, Page } from '@playwright/test';
 
@@ -77,11 +78,13 @@ export interface SeedData {
   readonly checkpoint?: WorkoutCheckpoint | null;
   readonly unlocks?: readonly UnlockRecord[];
   readonly coach?: Partial<CoachCustomisation>;
+  /** The stored Sound_Setting; off unless given. */
+  readonly soundOn?: boolean;
 }
 
 /**
- * The stored text of a current-version Progress_Store with `unlocks` and
- * `coach` (the default Coach unless given). `version` defaults to the
+ * The stored text of a current-version Progress_Store with `unlocks`,
+ * `coach` (the default Coach unless given) and `settings` (sound off unless given). `version` defaults to the
  * exported schema version; pass another to seed a newer or older text.
  */
 export function progressText(data: SeedData = {}, version: number = schemaVersion): string {
@@ -93,7 +96,27 @@ export function progressText(data: SeedData = {}, version: number = schemaVersio
     checkpoint: data.checkpoint ?? null,
     unlocks: data.unlocks ?? [],
     coach: { name: null, color: null, accessories: [], ...data.coach },
+    settings: { soundOn: data.soundOn ?? false },
   });
+}
+
+/**
+ * Stores a version 3 Progress_Store text (`unlocks` and `coach`, no
+ * `settings`) before the page loads. Set only when the key is not already set.
+ */
+export async function seedVersion3(page: Page, data: Omit<SeedData, 'soundOn'> = {}): Promise<void> {
+  await seedProgress(
+    page,
+    JSON.stringify({
+      schemaVersion: 3,
+      candy: data.candy ?? 0,
+      welcomeGiftGranted: data.welcomeGiftGranted ?? true,
+      history: data.history ?? [],
+      checkpoint: data.checkpoint ?? null,
+      unlocks: data.unlocks ?? [],
+      coach: { name: null, color: null, accessories: [], ...data.coach },
+    }),
+  );
 }
 
 /**

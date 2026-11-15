@@ -3,6 +3,26 @@
  * variables; sizes are in rem. No animation or transition.
  */
 
+/* The heading and the Sound_Toggle share one row; it wraps under large text. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.unavailable {
+  margin: 0.5rem 0 0;
+  color: var(--color-text);
+}
+
+/* Holds the panel and the Burst_Layer; the layer is positioned against it. */
+.panelArea {
+  display: flow-root;
+  position: relative;
+}
+
 .title {
   margin: 0;
   font-family: var(--font-display);

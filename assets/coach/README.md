@@ -6,7 +6,7 @@ Source for the skeleton Coach, its Exercise clips and its Accessories. Everythin
 
 ### Clip GLBs: one per Exercise
 
-`public/assets/coach/coach_<clip>.glb`, where `<clip>` is `grave_rise`, `skeleton_jacks`, `coffin_push`, `stretch_side_reach` or `stretch_forward_fold`.
+`public/assets/coach/coach_<clip>.glb`, where `<clip>` is `grave_rise`, `skeleton_jacks`, `coffin_push`, `stretch_side_reach`, `stretch_forward_fold`, `crypt_crunch`, `zombie_burpee` or `stretch_quad_hold`.
 
 - One animation named `demo_loop`: in place, seamless, 30 fps.
 - The Coach faces glTF +Z, stands on y = 0, and is about 1.8 m tall.
@@ -53,6 +53,6 @@ blender -b --factory-startup --python assets/coach/render_stills.py [-- <clip> .
 ```
 
 - `build_coach.py` writes `coach_<clip>.blend` and `.glb` (or `coach_accessories.*`) here, and copies each GLB to `public/assets/coach/`.
-- `verify_coach.py` checks the budget (≤ 6 MB, ≤ 35k triangles, ≤ 4 materials), the clip, the loop, and that the root, feet, or hands stay planted. Use `--planted hand.L,hand.R,toe.L,toe.R` for `coffin_push` and `--planted none` for `skeleton_jacks`.
+- `verify_coach.py` checks the budget (≤ 6 MB, ≤ 35k triangles, ≤ 4 materials), the clip, the loop, and that the root, feet, or hands stay planted. Use `--planted hand.L,hand.R,toe.L,toe.R` for `coffin_push` and `--planted none` for `skeleton_jacks`, `zombie_burpee` and `stretch_quad_hold` (each lifts a foot at some point).
 - `check_accessories.py` attaches every Accessory to every clip and fails if any of them cuts through the skull or touches the moving Coach on any frame.
 - `render_stills.py` writes the 360 × 480 Still_Images to `public/assets/coach/stills/`.

@@ -6,7 +6,7 @@ Run headless from the repository root (all clips, or name some):
     blender -b --factory-startup --python assets/coach/build_coach.py -- coffin_push
 
 Clips: grave_rise, skeleton_jacks, coffin_push, stretch_side_reach,
-stretch_forward_fold. For each clip <c> it writes, next to this script:
+stretch_forward_fold, crypt_crunch, zombie_burpee, stretch_quad_hold. For each clip <c> it writes, next to this script:
     coach_<c>.blend  - Blender source (rig, mesh, `demo_loop` action)
     coach_<c>.glb    - export, also copied to public/assets/coach/ for the Site
 
@@ -597,6 +597,7 @@ class Poser:
     """
 
     def __init__(self, arm_obj):
+        self.arm_obj = arm_obj
         self.bones = arm_obj.data.bones
         self.rest = {b.name: b.matrix_local.copy() for b in self.bones}
         self.out = {}
@@ -840,6 +841,258 @@ def pose_stretch_forward_fold(arm_obj, i):
     return P.finish()
 
 
+def blend(m0, m1, t):
+    """Matrix between m0 and m1: positions lerp, rotations slerp."""
+    loc = m0.translation.lerp(m1.translation, t)
+    rot = m0.to_quaternion().slerp(m1.to_quaternion(), t).to_matrix().to_4x4()
+    rot.translation = loc
+    return rot
+
+
+def blend3(r0, r1, t):
+    return r0.to_quaternion().slerp(r1.to_quaternion(), t).to_matrix()
+
+
+def free_wrist(P, side):
+    """Where the wrist hangs when the arm keeps its rest pose relative to the chest."""
+    shoulder = P.inherited(f"upper_arm.{side}").translation
+    rel = P.rest_tail(f"forearm.{side}") - P.rest[f"upper_arm.{side}"].translation
+    return shoulder + P.body_turn() @ rel
+
+
+def reach_arm(P, side, wrist, pole, hand_rot=None):
+    """Two-bone arm to `wrist`, kept just inside reach so the hand never detaches.
+
+    Without `hand_rot` the hand stays rigid with the forearm (neutral wrist).
+    Returns how far the target was out of reach, in metres (0 when reachable).
+    """
+    shoulder = P.inherited(f"upper_arm.{side}").translation
+    reach = 0.999 * (P.length(f"upper_arm.{side}") + P.length(f"forearm.{side}"))
+    d = wrist - shoulder
+    miss = max(d.length - reach, 0.0)
+    if miss:
+        wrist = shoulder + d.normalized() * reach
+    P.arm(side, wrist, pole, Matrix.Identity(3))
+    if hand_rot is None:
+        fore = f"forearm.{side}"
+        hand_rot = P.get(fore).to_3x3() @ P.rest[fore].to_3x3().inverted() @ P.rest[f"hand.{side}"].to_3x3()
+    P.place(f"hand.{side}", hand_rot, wrist)
+    return miss
+
+
+def flat_toe(P, side):
+    """Toes flat on the floor at wherever the foot puts their joint."""
+    P.place(f"toe.{side}", P.rest[f"toe.{side}"].to_3x3(), P.inherited(f"toe.{side}").translation)
+
+
+# Crypt Crunch (crunch) ------------------------------------------------------
+# Lying on the back, knees bent, feet flat: curl the shoulders up, hold, lower.
+# Feet toward the Front camera (-Y), head toward +Y; pelvis and feet never move.
+
+CRUNCH_BACK_Z = 0.125  # height of the body axis when lying: the back of the ribs and skull touch the floor
+CRUNCH_FEET_Y = -0.45
+
+
+def pose_crypt_crunch(arm_obj, i):
+    curl = track(i, [(0, 0), (8, 0), (28, 1), (38, 1), (66, 0), (72, 0)])
+    P = Poser(arm_obj)
+    lie = Matrix.Rotation(math.radians(-90), 3, "X")  # back on the floor, face up, head toward +Y
+    P.place("pelvis", lie @ P.rest["pelvis"].to_3x3(), Vector((0, 0, CRUNCH_BACK_Z)))
+    # Lower back stays down; the shoulder blades lift. Rotating about +X lifts the head end.
+    P.bend("spine", "X", math.radians(8) * curl)
+    m = rotate_about_head(P.inherited("chest"), "X", math.radians(22) * curl)
+    P.set("chest", rotate_about_head(m, "X", breathe(i, 72, 1.0)))
+    P.bend("neck", "X", math.radians(12) * curl)  # chin a fist from the chest, neck long
+    P.bend("head", "X", math.radians(4) * curl)
+    turn = P.body_turn()
+    for side, sx in SIDES:
+        # Arms long beside the body (rest +Y now points at the floor), reaching
+        # toward the knees as the shoulders lift; hands never pull on the head.
+        reach = Vector((0.07 * sx, 0.12 - 0.45 * curl, -1.0))
+        P.aim(f"upper_arm.{side}", turn @ reach)
+        ankle = Vector((0.14 * sx, CRUNCH_FEET_Y, P.rest_tail(f"shin.{side}").z))
+        P.leg(side, ankle, Vector((0.12 * sx, 0, 1.0)))  # knees point up at the sky
+    return P.finish()
+
+
+# Zombie Burpee (burpee) -----------------------------------------------------
+# Stand -> squat, hands to the floor -> hop feet back to a plank -> hop feet in
+# -> stand -> hop up with arms overhead. Hands move only while off the floor;
+# feet move only while hopping.
+
+BURPEE_CROUCH = {"tilt": 50, "drop": 0.54, "back": 0.22, "spine": 22, "chest": 16, "neck": -28, "head": -8}
+BURPEE_HOP = 0.08
+BURPEE_PIKE = 50  # degrees the hips pike up halfway through each hop
+
+
+def _burpee_crouch_pelvis(P):
+    m = rotate_about_head(P.rest["pelvis"].copy(), "X", math.radians(BURPEE_CROUCH["tilt"]))
+    m.translation += Vector((0, BURPEE_CROUCH["back"], -BURPEE_CROUCH["drop"]))
+    return m
+
+
+def _burpee_plank(P):
+    """(pelvis matrix, whole-body transform) of the plank, with shoulders over the planted hands."""
+    reach = P.length("upper_arm.L") + P.length("forearm.L")
+    phi = _push_phi(P, PUSH_WRIST_Z + 0.985 * reach)
+    pivot = _push_pivot(P)
+    shoulder = _push_shoulder(P, "L", phi)
+    # Slide the plank back so the shoulders sit right above the hands of the crouch.
+    shift = Vector((0, _burpee_hands(P)["L"].y - shoulder.y, 0))
+    body = Matrix.Translation(pivot + shift) @ Matrix.Rotation(phi, 4, "X") @ Matrix.Translation(-pivot)
+    return body @ P.rest["pelvis"], body
+
+
+def _burpee_hands(P):
+    """Planted wrist positions: under the plank shoulders, reachable from the crouch."""
+    C = Poser(P.arm_obj)
+    _pose_burpee_torso(C, 1.0, 0.0)
+    hands = {}
+    for side, sx in SIDES:
+        shoulder = C.inherited(f"upper_arm.{side}").translation
+        hands[side] = Vector((0.26 * sx, shoulder.y - 0.03, PUSH_WRIST_Z))
+    return hands
+
+
+def _bend_burpee_back(P, pelvis, crouch, plank):
+    P.set("pelvis", pelvis)
+    for bone in ("spine", "chest", "neck", "head"):
+        plank_angle = 6 if bone == "head" else 0
+        angle = BURPEE_CROUCH[bone] * crouch
+        angle += (plank_angle - angle) * plank
+        P.bend(bone, "X", math.radians(angle))
+
+
+def _shoulders(P):
+    return (P.inherited("upper_arm.L").translation + P.inherited("upper_arm.R").translation) / 2
+
+
+def _pose_burpee_torso(P, crouch, plank, lift=0.0):
+    """Pelvis and back for crouch amount `crouch` (0 stand, 1 squat) then `plank` (0 squat, 1 plank)."""
+    pelvis = blend(P.rest["pelvis"], _burpee_crouch_pelvis(P), crouch)
+    if plank > 0:
+        pelvis = blend(pelvis, _burpee_plank(P)[0], plank)
+    if 0 < plank < 1:
+        # Pike the hips up mid-hop so the tucked knees clear the floor, and keep
+        # the shoulders on the line between their squat and plank spots, so the
+        # planted hands stay within reach while the feet hop.
+        pelvis = rotate_about_head(pelvis, "X", math.radians(BURPEE_PIKE) * math.sin(math.pi * plank))
+        ends = []
+        for t in (0.0, 1.0):
+            E = Poser(P.arm_obj)
+            _pose_burpee_torso(E, crouch, t)
+            ends.append(_shoulders(E))
+        Q = Poser(P.arm_obj)
+        _bend_burpee_back(Q, pelvis.copy(), crouch, plank)
+        pelvis.translation += ends[0].lerp(ends[1], plank) - _shoulders(Q)
+    pelvis.translation.z += lift
+    _bend_burpee_back(P, pelvis, crouch, plank)
+
+
+def pose_zombie_burpee(arm_obj, i):
+    crouch = track(i, [(0, 0), (4, 0), (22, 1), (50, 1), (66, 0), (96, 0)])
+    plank = track(i, [(0, 0), (22, 0), (32, 1), (40, 1), (50, 0), (96, 0)])
+    plant = track(i, [(0, 0), (4, 0), (22, 1), (50, 1), (62, 0), (96, 0)])
+    up = track(i, [(0, 0), (62, 0), (74, 1), (82, 1), (94, 0), (96, 0)])
+    air = 0.0
+    for a, b, height in ((22, 32, 0.10), (40, 50, 0.10), (72, 84, BURPEE_HOP)):
+        if a <= i <= b:
+            air = height * math.sin(math.pi * (i - a) / (b - a))
+    feet_air = air
+    body_air = air if i >= 72 else 0.0
+
+    P = Poser(arm_obj)
+    _pose_burpee_torso(P, crouch, plank, body_air)
+    _, body = _burpee_plank(P)
+    hands = _burpee_hands(P)
+    crouch_pose = Poser(arm_obj)
+    _pose_burpee_torso(crouch_pose, 1.0, 0.0)
+    for side, sx in SIDES:
+        # Legs: feet flat under the hips while standing or squatting, on the toes
+        # in the plank; they move only on the two hops and the jump.
+        rest_ankle = P.rest_tail(f"shin.{side}")
+        if 0 < plank < 1:
+            # Swing the feet out (or in) as the legs unfold: the hip-to-ankle line turns
+            # and lengthens from the squat to the plank, so the legs never kneel.
+            hip_squat = crouch_pose.inherited(f"thigh.{side}").translation
+            hip_plank = body @ P.rest[f"thigh.{side}"].translation
+            reach_squat = rest_ankle - hip_squat
+            reach_plank = body @ rest_ankle - hip_plank
+            line = reach_squat.normalized().slerp(reach_plank.normalized(), plank)
+            ankle = P.inherited(f"thigh.{side}").translation + line * (
+                reach_squat.length + (reach_plank.length - reach_squat.length) * plank)
+            ankle.z = max(ankle.z, rest_ankle.z)
+        else:
+            ankle = rest_ankle.lerp(body @ rest_ankle, plank)
+        ankle += Vector((0, 0, feet_air))
+        flat = P.rest[f"foot.{side}"].to_3x3()
+        foot_rot = blend3(flat, body.to_3x3() @ flat, plank)
+        if body_air:
+            foot_rot = Matrix.Rotation(math.radians(18) * body_air / BURPEE_HOP, 3, "X") @ foot_rot
+        # Knees point forward, so on the hops they tuck toward the chest, never into the floor.
+        P.leg(side, ankle, Vector((0.2 * sx, -1.0, 0.0)), foot_rot)
+        flat_toe(P, side)
+
+        # Arms: hang, reach for the floor, plant, lift, then sweep overhead.
+        if plant > 0:
+            palm = frame_rotation(Vector((0, 0, -1)), Vector((-sx, 0, 0)),
+                                  Vector((0.12 * sx, -1, 0)), Vector((0, 0, -1))) @ P.rest[f"hand.{side}"].to_3x3()
+            wrist = free_wrist(P, side).lerp(hands[side], plant)
+            reach_arm(P, side, wrist, Vector((0.45 * sx, 1.0, 0.35)))
+            fore = f"forearm.{side}"
+            free_rot = P.get(fore).to_3x3() @ P.rest[fore].to_3x3().inverted() @ P.rest[f"hand.{side}"].to_3x3()
+            P.place(f"hand.{side}", blend3(free_rot, palm, smooth(plant)), P.get(f"hand.{side}").translation)
+        else:
+            overhead = Vector((0.3 * sx, -0.06, 1.0)).normalized()
+            P.aim(f"upper_arm.{side}", P.rest_dir(f"upper_arm.{side}").slerp(overhead, up))
+    return P.finish()
+
+
+# Stretch: standing quad stretch --------------------------------------------
+# Shift onto one leg, take the other ankle in the same-side hand behind you,
+# knees side by side, hold; lower and switch. The standing foot never moves.
+
+def _quad_lift(P, side, sx, lift, i):
+    hip = P.inherited(f"thigh.{side}").translation
+    rest_ankle = P.rest_tail(f"shin.{side}")
+    held = hip + Vector((0.02 * sx, 0.17, 0.0))
+    # Lift along an arc: back first, then up behind the hip.
+    ankle = rest_ankle.lerp(held, lift) + Vector((0, 0.08 * math.sin(math.pi * lift), 0))
+    P.leg(side, ankle, Vector((0.0, -0.15, -1.0)))
+    shin = f"shin.{side}"
+    point = Matrix.Rotation(math.radians(35) * lift, 3, "X")  # toes point back as the foot is held
+    foot_rot = P.get(shin).to_3x3() @ P.rest[shin].to_3x3().inverted() @ point @ P.rest[f"foot.{side}"].to_3x3()
+    P.place(f"foot.{side}", blend3(P.rest[f"foot.{side}"].to_3x3(), foot_rot, lift), ankle)
+    # Hand on the front of the ankle, palm on the laces.
+    grip = ankle + Vector((0.035 * sx, 0.0, 0.03))
+    if lift > 0:
+        wrist = free_wrist(P, side).lerp(grip, smooth(lift))
+        reach_arm(P, side, wrist, Vector((0.6 * sx, 0.3, 0.2)))
+
+
+def pose_stretch_quad_hold(arm_obj, i):
+    left = track(i, [(0, 0), (10, 0), (40, 1), (130, 1), (155, 0), (300, 0)])
+    right = track(i, [(0, 0), (155, 0), (185, 1), (275, 1), (300, 0)])
+    shift = left - right  # +1 = weight on the right leg (left foot lifted)
+    P = Poser(arm_obj)
+    m = rotate_about_head(P.inherited("pelvis"), "Y", math.radians(-3) * shift)
+    m.translation += Vector((-0.06 * shift, 0, -0.015 * abs(shift)))
+    P.set("pelvis", m)
+    P.bend("spine", "Y", math.radians(3) * shift)
+    P.set("chest", rotate_about_head(P.inherited("chest"), "X", -breathe(i, 75, 1.2)))
+    for side, sx in SIDES:
+        lift = left if side == "L" else right
+        if lift > 0:
+            _quad_lift(P, side, sx, lift, i)
+        else:
+            P.leg(side, P.rest_tail(f"shin.{side}"), Vector((0.15 * sx, -1.0, 0.0)))
+            # The free arm floats out a little for balance while the other leg is held.
+            other = right if side == "L" else left
+            balance = Vector((0.45 * sx, -0.15, -1.0)).normalized()
+            P.aim(f"upper_arm.{side}", P.rest_dir(f"upper_arm.{side}").slerp(balance, other))
+    return P.finish()
+
+
 # name: (pose function, loop length in frames at 30 fps)
 CLIPS = {
     "grave_rise": (pose_grave_rise, 68),
@@ -847,6 +1100,9 @@ CLIPS = {
     "coffin_push": (pose_coffin_push, 64),
     "stretch_side_reach": (pose_stretch_side_reach, 280),
     "stretch_forward_fold": (pose_stretch_forward_fold, 240),
+    "crypt_crunch": (pose_crypt_crunch, 72),
+    "zombie_burpee": (pose_zombie_burpee, 96),
+    "stretch_quad_hold": (pose_stretch_quad_hold, 300),
 }
 
 

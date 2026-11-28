@@ -25,6 +25,9 @@ KEY_FRAMES = {
     "coffin_push": 22,           # halfway down, plank and elbows readable
     "stretch_side_reach": 86,    # holding the lean to the Coach's left
     "stretch_forward_fold": 115, # holding the fold
+    "crypt_crunch": 33,          # shoulders curled up at the top
+    "zombie_burpee": 36,         # holding the plank, hands under the shoulders
+    "stretch_quad_hold": 90,     # holding the left ankle behind
 }
 
 BACKGROUND = (18 / 255, 11 / 255, 31 / 255)  # sRGB of the Grave Rise stills

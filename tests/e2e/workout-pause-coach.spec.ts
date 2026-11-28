@@ -51,8 +51,17 @@ function viewerRegion(page: Page): Locator {
   return page.getByRole('region', { name: en['viewer.region.label'], exact: true });
 }
 
+/**
+ * Buttons whose accessible name differs from their visible label. The Side
+ * Camera_Preset shows "Side" and is named after the Coach's left side
+ * (accessibility-pass Requirement 8.7).
+ */
+const accessibleNameIds: Partial<Record<StringId, StringId>> = {
+  'viewer.view.side': 'viewer.view.side.name',
+};
+
 function viewerButton(page: Page, nameId: StringId): Locator {
-  return viewerRegion(page).getByRole('button', { name: en[nameId], exact: true });
+  return viewerRegion(page).getByRole('button', { name: en[accessibleNameIds[nameId] ?? nameId], exact: true });
 }
 
 function playButton(page: Page): Locator {

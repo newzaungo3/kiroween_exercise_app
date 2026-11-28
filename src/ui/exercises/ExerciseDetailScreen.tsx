@@ -28,6 +28,7 @@ import {
   muscleGroupLabel,
   targetFact,
 } from './labels';
+import { mentionsSide, sideRuleTexts } from './sides';
 
 export interface ExerciseDetailScreenProps {
   readonly exercise: ExerciseEntry;
@@ -77,6 +78,9 @@ export function ExerciseDetailScreen({ exercise }: ExerciseDetailScreenProps) {
         </div>
       </dl>
       <h2 className={styles.heading}>{t('exercise.steps.heading')}</h2>
+      {mentionsSide(sideRuleTexts(exercise)) ? (
+        <p className={styles.sideNote}>{t('exercise.sideNote')}</p>
+      ) : null}
       <ol className={styles.steps}>
         {exercise.stepIds.map((id) => (
           <li key={id}>{t(id)}</li>

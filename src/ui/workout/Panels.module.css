@@ -152,6 +152,7 @@
 
 .button:disabled {
   border-color: var(--color-web);
+  border-style: dashed;
   color: var(--color-text-muted);
   cursor: not-allowed;
 }

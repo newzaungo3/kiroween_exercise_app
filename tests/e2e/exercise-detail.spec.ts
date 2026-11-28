@@ -49,6 +49,22 @@ function listAfterHeading(page: Page, heading: string): Locator {
 }
 
 /**
+ * The list of Instruction_Steps under its heading. An Exercise_Entry with a
+ * Side_Word shows the Side_Note between the heading and the list
+ * (accessibility-pass Requirement 8.4), so the list is then the element
+ * after the Side_Note; otherwise it directly follows the heading.
+ */
+async function stepsListAfterHeading(page: Page): Promise<Locator> {
+  const first = listAfterHeading(page, en['exercise.steps.heading']);
+  if ((await first.textContent())?.trim() === en['exercise.sideNote']) {
+    return page
+      .getByRole('heading', { level: 2, name: en['exercise.steps.heading'], exact: true })
+      .locator('xpath=following-sibling::*[2]');
+  }
+  return first;
+}
+
+/**
  * Checks that the page shows the Exercise_Detail_Screen of `exercise` with
  * its whole Written_Content and the Safety_Message (Requirements 4.1–4.4).
  */
@@ -77,7 +93,7 @@ async function expectWrittenContentAndSafetyMessage(page: Page, exercise: Exerci
   }
 
   // Instruction_Steps as one ordered list in Catalog order (Requirement 4.3).
-  const steps = listAfterHeading(page, en['exercise.steps.heading']);
+  const steps = await stepsListAfterHeading(page);
   await expect(steps).toHaveJSProperty('tagName', 'OL');
   await expect(steps.getByRole('listitem')).toHaveText(content.steps);
   await expect(steps).toBeVisible();
@@ -306,7 +322,7 @@ test.describe('Exercise_Detail_Screen', () => {
       const orderedLists = page.getByRole('main').locator('ol');
       await expect(orderedLists).toHaveCount(1);
       await expect(orderedLists.getByRole('listitem')).toHaveText(content.steps);
-      await expect(listAfterHeading(page, en['exercise.steps.heading'])).toHaveJSProperty('tagName', 'OL');
+      await expect(await stepsListAfterHeading(page)).toHaveJSProperty('tagName', 'OL');
 
       // Cues and Safety_Notes: each a list directly under its own level-2 heading.
       for (const [heading, items] of [

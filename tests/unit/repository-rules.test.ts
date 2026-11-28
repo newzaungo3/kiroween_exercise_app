@@ -193,7 +193,16 @@ function misplaced3dAssets(files: readonly string[]): string[] {
 }
 
 // Requirement 13.8: licences that allow redistribution in an MIT Repository.
-const allowedLicences = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0']);
+const allowedLicences = new Set([
+  'MIT',
+  'ISC',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'Apache-2.0',
+  // MPL-2.0 is file-level copyleft. It is allowed because @axe-core/playwright is a
+  // dev-only dependency that is not shipped.
+  'MPL-2.0',
+]);
 
 /**
  * Whether an SPDX licence expression allows redistribution here. `A OR B`
@@ -345,11 +354,11 @@ describe('repository rule scanners', () => {
     expect(licenceAllowed('MIT AND ISC')).toBe(true);
 
     expect(licenceAllowed(undefined)).toBe(false);
-    expect(licenceAllowed('MPL-2.0')).toBe(false);
+    expect(licenceAllowed('GPL-3.0-only')).toBe(false);
     expect(licenceAllowed('0BSD')).toBe(false);
     expect(licenceAllowed('CC-BY-4.0')).toBe(false);
     expect(licenceAllowed('Apache-2.0 AND LGPL-3.0-or-later')).toBe(false);
-    expect(licenceAllowed('(MIT OR GPL-2.0) AND MPL-2.0')).toBe(false);
+    expect(licenceAllowed('(MIT OR GPL-2.0) AND GPL-3.0-only')).toBe(false);
 
     expect(installedLicence({ license: 'MIT' })).toBe('MIT');
     expect(installedLicence({ license: { type: 'ISC' } })).toBe('ISC');
@@ -513,6 +522,23 @@ describe('repository rules', () => {
 
     const locked = readJson<PackageLock>('package-lock.json').packages?.['node_modules/@playwright/test'];
     expect(locked?.version).toBe(declared);
+  });
+
+  it('the Accessibility_Scan engine is a pinned development dependency', () => {
+    const pkg = readJson<PackageJson>('package.json');
+    const declared = pkg.devDependencies?.['@axe-core/playwright'];
+
+    expect(declared).toBeDefined();
+    expect(declared).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(declared).not.toMatch(/[\^~><*xX]/);
+  });
+
+  it('no accessibility rule engine is a runtime dependency', () => {
+    const pkg = readJson<PackageJson>('package.json');
+    const runtime = pkg.dependencies ?? {};
+
+    expect(runtime['@axe-core/playwright']).toBeUndefined();
+    expect(runtime['axe-core']).toBeUndefined();
   });
 
   it('the Site has no backend', () => {

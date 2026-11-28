@@ -35,6 +35,7 @@ import { SoundToggle } from './SoundToggle';
 import { SummaryPanel } from './SummaryPanel';
 import { useBonusMoment } from './useBonusMoment';
 import { useCelebration } from './useCelebration';
+import { useSetFinishedNote } from './useSetFinishedNote';
 import { useWorkoutRun } from './useWorkoutRun';
 import styles from './WorkoutScreen.module.css';
 
@@ -114,6 +115,7 @@ export function WorkoutScreen({
   const player = useSoundPlayer(soundOn);
   const { burst, note } = useCelebration(view, key, player);
   const bonusMoment = useBonusMoment(view, player, soundOn);
+  const finishedNote = useSetFinishedNote(view, key);
 
   const [repsDraft, setRepsDraft] = useState<{ position: number; text: string } | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
@@ -263,6 +265,15 @@ export function WorkoutScreen({
     );
   }
 
+  const finishedText =
+    finishedNote !== null && finishedNote.panelKey === key && view?.phase === 'exercising'
+      ? format('workout.announce.setFinished', {
+          exercise: exerciseName(entryOrThrow(view.slot.entryId)),
+          number: String(view.slot.setNumber),
+          count: String(view.slot.setCount),
+        })
+      : '';
+
   const bonus = String(completionBonus);
 
   return (
@@ -276,6 +287,9 @@ export function WorkoutScreen({
       ) : null}
       <div role="status" className={styles.visuallyHidden}>
         {candyAnnouncement(note, key, announcement)}
+      </div>
+      <div role="status" className={styles.visuallyHidden} data-set-finished-region>
+        {finishedText}
       </div>
       {viewerEntry !== null ? (
         <CoachViewer key={viewerEntry.id} exercise={viewerEntry} hold={hold} appearance={appearance} />

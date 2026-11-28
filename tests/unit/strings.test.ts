@@ -193,6 +193,8 @@ describe('Strings_Module', () => {
       'crypt.option.unlocked',
       'crypt.option.price',
       'crypt.option.equipped',
+      'crypt.option.locked',
+      'crypt.option.previewed',
       'crypt.option.hiddenBy',
       'crypt.equip',
       'crypt.preview',

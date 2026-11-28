@@ -175,8 +175,8 @@ Ground rules for every task:
   - Run `npx tsc --noEmit`, `npx vitest --run`, `npm run build` and `npx playwright test` (the whole suite, long timeout, `--workers=1` if the machine struggles). All four must exit 0 with no test skipped. Fix every failure. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 15.7_
 
-- [ ] 11. Commit locally
-  - [-] 11.1 Ask the user, then commit
+- [x] 11. Commit locally
+  - [x] 11.1 Ask the user, then commit
     - Ask the user for permission before committing. Run `git status --short` and show the list. Stage each changed file of this ticket by its exact path, never with `git add -A` or `git add .`; flag any file that looks like a secret. Commit locally with a short message such as `Resume or discard an unfinished Workout after a refresh (ticket 09)`. Never push and never amend
     - Leave the User tasks to the user: the real-phone eye checks at the end of `design.md`
     - _Requirements: 15.6, 15.7_

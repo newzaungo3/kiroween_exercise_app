@@ -108,6 +108,7 @@ export const exerciseContent = [
       'exercise.gravestoneLean.step2',
       'exercise.gravestoneLean.step3',
       'exercise.gravestoneLean.step4',
+      'exercise.gravestoneLean.step5',
     ],
     cueIds: [
       'exercise.gravestoneLean.cue1',

@@ -495,6 +495,71 @@ function findAbsoluteRootFontSize(file: string, css: string): Finding[] {
 }
 
 // ---------------------------------------------------------------------------
+// Scanner: font sizes scale with the browser's text size (Requirements 4.7, 9.2)
+// ---------------------------------------------------------------------------
+
+/** A `font-size` or `font` declaration (keywords and `var(…)` carry no length). */
+function isFontDeclaration(property: string): boolean {
+  return property === 'font-size' || property === 'font';
+}
+
+/**
+ * `font-size` and `font` declarations whose value holds a length in any unit
+ * other than `rem`, `em` or `%` (`px`, `pt`, `vw`, `vh`, `ch`, …). Keywords
+ * such as `inherit`, `larger` or `medium` and unitless values pass.
+ */
+function findNonScalingFontSize(file: string, css: string): Finding[] {
+  return cssDeclarations(css)
+    .filter(({ property, value }) => isFontDeclaration(property) && [...value.matchAll(nonRelativeLength)].length > 0)
+    .map(({ selector, property, value, line }) => ({ file, line, snippet: `${selector} { ${property}: ${value} }` }));
+}
+
+/** `font-size` or `font` declarations in a rule whose selector is `html` or `:root`. */
+function findRootFontSizeDeclaration(file: string, css: string): Finding[] {
+  return cssDeclarations(css)
+    .filter(
+      ({ selector, property }) =>
+        isFontDeclaration(property) && selector.split(',').some((part) => rootSelector.test(part.trim())),
+    )
+    .map(({ selector, property, value, line }) => ({ file, line, snippet: `${selector} { ${property}: ${value} }` }));
+}
+
+// ---------------------------------------------------------------------------
+// Scanner: no Accessibility_Scan engine in shipped files (Requirement 9.10)
+// ---------------------------------------------------------------------------
+
+const scanEngineModule = /^(?:axe-core(?:\/|$)|@axe-core\/)/;
+
+/** Imports, re-exports, dynamic `import()` and `require()` of `axe-core` or `@axe-core/*`. */
+function findScanEngineImports(file: string, text: string): Finding[] {
+  const source = parseTypeScript(file, text);
+  const findings: Finding[] = [];
+  const check = (node: ts.Node, specifier: ts.Node | undefined) => {
+    if (specifier !== undefined && ts.isStringLiteralLike(specifier) && scanEngineModule.test(specifier.text)) {
+      findings.push({ file, line: lineOf(source, node.getStart(source)), snippet: specifier.text });
+    }
+  };
+
+  const visit = (node: ts.Node): void => {
+    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
+      check(node, node.moduleSpecifier);
+    } else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) {
+      check(node, node.moduleReference.expression);
+    } else if (ts.isCallExpression(node)) {
+      const isImportCall = node.expression.kind === ts.SyntaxKind.ImportKeyword;
+      const isRequire = ts.isIdentifier(node.expression) && node.expression.text === 'require';
+      if (isImportCall || isRequire) check(node, node.arguments[0]);
+    } else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) {
+      check(node, node.argument.literal);
+    }
+    ts.forEachChild(node, visit);
+  };
+
+  visit(source);
+  return findings;
+}
+
+// ---------------------------------------------------------------------------
 // The rules, checked on the real files
 // ---------------------------------------------------------------------------
 
@@ -561,6 +626,29 @@ describe('source rules', () => {
       { file: 'themeCss() output', text: themeCss() },
     ];
     const findings = styleSheets.flatMap(({ file, text }) => findAbsoluteRootFontSize(file, text));
+    expect(describeFindings(findings)).toEqual([]);
+  });
+
+  it("every font size scales with the browser's text size", () => {
+    const styleSheets = readSources(['src'], ['.css']);
+    expect(missingCoverage(styleSheets, [['src/', '.css'], ['src/ui/', '.css'], ['src/viewer/', '.css']])).toEqual([]);
+    const findings = styleSheets.flatMap(({ file, text }) => findNonScalingFontSize(file, text));
+    expect(describeFindings(findings)).toEqual([]);
+  });
+
+  it('the root element declares no font size', () => {
+    const styleSheets = [
+      ...readSources(['src'], ['.css']),
+      { file: 'themeCss() output', text: themeCss() },
+    ];
+    const findings = styleSheets.flatMap(({ file, text }) => findRootFontSizeDeclaration(file, text));
+    expect(describeFindings(findings)).toEqual([]);
+  });
+
+  it('no shipped file imports the Accessibility_Scan engine', () => {
+    const sources = readSources(['src'], ['.ts', '.tsx']);
+    expect(missingCoverage(sources, [['src/ui/', '.tsx'], ['src/viewer/', '.ts']])).toEqual([]);
+    const findings = sources.flatMap(({ file, text }) => findScanEngineImports(file, text));
     expect(describeFindings(findings)).toEqual([]);
   });
 });
@@ -772,5 +860,70 @@ describe('source-rule scanners', () => {
       'body { font-size: 18px; }',
     );
     expect(findAbsoluteRootFontSize('fixture.css', css)).toEqual([]);
+  });
+
+  it('the font size scanner flags lengths that do not scale with the text size', () => {
+    const css = lines(
+      '.a { font-size: 16px; }',
+      '.b { font: 12pt/1.5 serif; }',
+      '.c { font-size: clamp(2.25rem, 1.5rem + 4vw, 3.5rem); }',
+      '.d { font-size: calc(1rem + 2px); }',
+      '.e { font-size: 80ch; }',
+    );
+    expect(findNonScalingFontSize('fixture.css', css).map(({ line }) => line)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('the font size scanner passes rem, em, % and keywords', () => {
+    const css = lines(
+      '.a { font-size: 1rem; }',
+      '.b { font: 1em/1.5 system-ui; }',
+      '.c { font-size: 120%; }',
+      '.d { font-size: inherit; line-height: 20px; }',
+      '.e { font-size: larger; font: inherit; }',
+      '.f { font-size: clamp(1rem, 2em, 150%); font-size: var(--size); }',
+      '.g { font-size: 0; }',
+    );
+    expect(findNonScalingFontSize('fixture.css', css)).toEqual([]);
+  });
+
+  it('the root font size declaration scanner flags html and :root, even in relative units', () => {
+    const css = lines('html { font-size: 100%; }', ':root, .x { font: inherit; }', 'html:focus-within { font-size: 1rem; }');
+    expect(findRootFontSizeDeclaration('fixture.css', css).map(({ line }) => line)).toEqual([1, 2, 3]);
+  });
+
+  it('the root font size declaration scanner passes other rules on the root element', () => {
+    const css = lines(
+      'html { min-block-size: 100%; -webkit-text-size-adjust: 100%; }',
+      ':root { --color-text: inherit; }',
+      'body { font-size: 1rem; }',
+    );
+    expect(findRootFontSizeDeclaration('fixture.css', css)).toEqual([]);
+  });
+
+  it('the scan engine scanner flags imports of axe-core and @axe-core/playwright', () => {
+    const fixture = lines(
+      "import axe from 'axe-core';",
+      "import AxeBuilder from '@axe-core/playwright';",
+      "export { run } from 'axe-core/axe.min.js';",
+      "const lazy = await import('axe-core');",
+      "const legacy = require('@axe-core/react');",
+    );
+    expect(snippets(findScanEngineImports('fixture.ts', fixture))).toEqual([
+      'axe-core',
+      '@axe-core/playwright',
+      'axe-core/axe.min.js',
+      'axe-core',
+      '@axe-core/react',
+    ]);
+  });
+
+  it('the scan engine scanner passes other imports and words that only mention axe', () => {
+    const fixture = lines(
+      "import { t } from '../strings';",
+      "import { axeLike } from './axe-core-notes';",
+      "const text = 'axe-core';",
+      "export const note = '@axe-core/playwright';",
+    );
+    expect(findScanEngineImports('fixture.ts', fixture)).toEqual([]);
   });
 });

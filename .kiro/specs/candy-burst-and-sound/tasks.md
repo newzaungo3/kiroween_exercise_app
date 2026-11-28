@@ -194,8 +194,8 @@ Ground rules for every task:
   - Requires task 10.2 to be delivered. Run `npx tsc --noEmit`, `npx vitest --run`, `npm run build` and `npx playwright test` (the whole suite, long timeout, `--workers=1` if the machine struggles). Never run `npm run dev`. All four must exit 0 with no test skipped and no `.only` or `.skip` in any test file; `npm run build` lists every page as statically prerendered. Fix every failure in app code unless Requirement 14.6 allows the test change. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 13.1, 13.5, 14.7, 14.10_
 
-- [ ] 15. Commit locally
-  - [-] 15.1 Ask the user, then commit
+- [x] 15. Commit locally
+  - [x] 15.1 Ask the user, then commit
     - Ask the user for permission before committing. Run `git status --short` and show the list. Stage each changed, added or deleted file of this ticket by its exact path, including the two delivered MP3 files, never with `git add -A` or `git add .`; flag any file that looks like a secret. Commit locally with a short message such as `Burst Candy and add sound effects (ticket 12)`. Never push and never amend
     - Leave the User tasks to the user: the real-device eye and ear checks at the end of `design.md`
     - _Requirements: 14.9, 14.10_

@@ -50,6 +50,7 @@
 
 .button:disabled {
   border-color: var(--color-text-muted);
+  border-style: dashed;
   color: var(--color-text-muted);
   cursor: not-allowed;
 }
@@ -74,6 +75,7 @@
 
 .button[aria-pressed='true']:disabled {
   border-color: var(--color-text-muted);
+  border-style: dashed;
   background: var(--color-text-muted);
   color: var(--color-on-accent);
 }

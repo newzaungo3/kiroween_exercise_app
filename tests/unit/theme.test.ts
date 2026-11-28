@@ -116,6 +116,53 @@ describe('Halloween_Theme tokens', () => {
   });
 });
 
+describe('every colour pair the CSS uses', () => {
+  // Feature: accessibility-pass, Requirements 6.3, 6.5, 6.7
+  // Text pairs: normal text needs 4.5:1 (Requirement 6.1). Every text in the
+  // CSS is below 24 px, so none uses the 3:1 large-text threshold (6.2).
+  const textPairs: readonly Pair[] = [
+    ['text', 'bg'],
+    ['text', 'surface'],
+    ['text', 'sceneSky'],
+    ['textMuted', 'bg'],
+    ['textMuted', 'surface'],
+    ['textMuted', 'sceneSky'],
+    ['orange', 'bg'],
+    ['orange', 'surface'],
+    ['purple', 'bg'],
+    ['purple', 'surface'],
+    ['surface', 'orange'],
+    ['onAccent', 'orange'],
+    ['onAccent', 'textMuted'],
+  ];
+
+  // Borders, focus outlines and control outlines need 3:1 (Requirements 6.3, 6.7).
+  const nonTextPairs: readonly Pair[] = [
+    ['orange', 'bg'],
+    ['orange', 'surface'],
+    ['purple', 'bg'],
+    ['purple', 'surface'],
+    ['text', 'bg'],
+    ['text', 'surface'],
+    ['textMuted', 'bg'],
+    ['textMuted', 'surface'],
+    ['textMuted', 'sceneSky'],
+    ['web', 'bg'],
+    ['web', 'surface'],
+    ['focus', 'bg'],
+    ['focus', 'surface'],
+    ['focus', 'sceneSky'],
+  ];
+
+  it('every text pair has at least 4.5:1 contrast', () => {
+    expect(pairsBelow(textPairs, 4.5)).toEqual({});
+  });
+
+  it('every border and focus pair has at least 3:1 contrast', () => {
+    expect(pairsBelow(nonTextPairs, 3)).toEqual({});
+  });
+});
+
 describe('Graveyard_Scene and Viewer tokens', () => {
   it('the scene sky is dark', () => {
     expect(relativeLuminance(colors.sceneSky)).toBeLessThanOrEqual(0.05);

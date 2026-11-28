@@ -8,6 +8,8 @@ import { format, t } from '../strings';
 import { coachColorVar } from './coach-colors';
 import { optionName } from './labels';
 import type { OptionState } from './offers';
+import { optionStateWord } from './option-state';
+import { PressedMark } from './PressedMark';
 import styles from './CryptScreen.module.css';
 
 export interface OptionRowProps {
@@ -26,9 +28,10 @@ export function OptionRow({ state, onEquip, onPreview, onUnlock }: OptionRowProp
   const stateText =
     ownership === 'free'
       ? t('crypt.option.free')
-      : ownership === 'unlocked'
-        ? t('crypt.option.unlocked')
-        : format('crypt.option.price', { price: String(option.price) });
+      : ownership === 'locked'
+        ? format('crypt.option.price', { price: String(option.price) })
+        : null;
+  const word = optionStateWord(state);
 
   return (
     <li className={styles.row}>
@@ -41,8 +44,8 @@ export function OptionRow({ state, onEquip, onPreview, onUnlock }: OptionRowProp
           />
         ) : null}
         <span className={styles.optionName}>{name}</span>
-        <span className={styles.optionState}>{stateText}</span>
-        {equipped ? <span className={styles.equipped}>{t('crypt.option.equipped')}</span> : null}
+        {stateText === null ? null : <span className={styles.optionState}>{stateText}</span>}
+        <span className={styles.stateWord}>{t(`crypt.option.${word}`)}</span>
         {hiddenBy === null ? null : (
           <span className={styles.note} id={hiddenId}>
             {format('crypt.option.hiddenBy', { accessory: optionName(hiddenBy) })}
@@ -57,6 +60,7 @@ export function OptionRow({ state, onEquip, onPreview, onUnlock }: OptionRowProp
             aria-pressed={equipped}
             onClick={() => onEquip(state)}
           >
+            {equipped ? <PressedMark /> : null}
             {format('crypt.equip', { option: name })}
           </button>
         ) : (
@@ -67,6 +71,7 @@ export function OptionRow({ state, onEquip, onPreview, onUnlock }: OptionRowProp
               aria-pressed={previewed}
               onClick={() => onPreview(state)}
             >
+              {previewed ? <PressedMark /> : null}
               {format('crypt.preview', { option: name })}
             </button>
             <button

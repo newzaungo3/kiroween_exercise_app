@@ -41,9 +41,14 @@ export const rotateStepDeg: { readonly [D in RotateDirection]: number } = { left
 export const tiltStepDeg: { readonly [D in TiltDirection]: number } = { up: 15, down: -15 };
 
 /** Camera_Preset buttons in display order, with their Strings_Module labels. */
-const presets: readonly { readonly preset: CameraPreset; readonly labelId: StringId }[] = [
+const presets: readonly {
+  readonly preset: CameraPreset;
+  readonly labelId: StringId;
+  /** Accessible name when it differs from the visible text. */
+  readonly nameId?: StringId;
+}[] = [
   { preset: 'front', labelId: 'viewer.view.front' },
-  { preset: 'side', labelId: 'viewer.view.side' },
+  { preset: 'side', labelId: 'viewer.view.side', nameId: 'viewer.view.side.name' },
   { preset: 'back', labelId: 'viewer.view.back' },
 ];
 
@@ -83,11 +88,12 @@ export function CameraControls({ disabled, onPreset, onRotate, onTilt, onZoom }:
   return (
     <div className={styles.controls} data-viewer-controls="camera">
       <div className={styles.group} role="group" aria-label={t('viewer.views.label')}>
-        {presets.map(({ preset, labelId }) => (
+        {presets.map(({ preset, labelId, nameId }) => (
           <button
             key={preset}
             type="button"
             className={styles.button}
+            aria-label={nameId === undefined ? undefined : t(nameId)}
             disabled={disabled}
             onClick={() => onPreset(preset)}
           >

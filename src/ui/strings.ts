@@ -185,7 +185,7 @@ const en = {
   'workout.announce.set': 'Set {number} of {count}: {exercise}',
   'workout.announce.rest': 'Rest. Next: {exercise}',
   'workout.announce.summary': 'Workout finished',
-  'workout.pause': 'Pause',
+  'workout.pause': 'Pause the Workout',
   'workout.resume': 'Resume',
   'workout.skipSet': 'Skip this Set',
   'workout.skipRest': 'Skip Rest',
@@ -287,10 +287,19 @@ const en = {
   'exercise.gravestoneLean.realName': 'Standing side reach',
   'exercise.gravestoneLean.step1':
     'Stand with your feet hip-width apart and your arms by your sides.',
-  'exercise.gravestoneLean.step2': 'Raise one arm overhead.',
+  'exercise.gravestoneLean.step2': 'Raise both arms overhead.',
   'exercise.gravestoneLean.step3':
-    'Lean gently to the other side until you feel a mild pull along your side.',
-  'exercise.gravestoneLean.step4': 'Hold for the full time, then come back to standing.',
+    'Lean gently to your left until you feel a mild pull along your right side, and hold.',
+  'exercise.gravestoneLean.step4':
+    'Come back to the middle, then lean gently to your right until you feel a mild pull along your left side, and hold.',
+  'exercise.gravestoneLean.step5': 'Come back to standing and lower your arms.',
+  'exercise.sideNote':
+    "Left and right mean the Coach's own left and right. In the Front view, the Coach's left is on the right of your screen.",
+  'workout.announce.setFinished':
+    'Time is up for {exercise}, Set {number} of {count}. Confirm it when you are ready.',
+  'crypt.option.locked': 'Locked',
+  'crypt.option.previewed': 'Previewed',
+  'viewer.view.side.name': "Side: the Coach's left side",
   'exercise.gravestoneLean.cue1': 'Breathe slowly.',
   'exercise.gravestoneLean.cue2': 'Keep both feet flat on the ground.',
   'exercise.gravestoneLean.cue3': 'Keep your chest facing forward.',
@@ -320,7 +329,7 @@ const en = {
   'viewer.view.side': 'Side',
   'viewer.view.back': 'Back',
   'viewer.still.front.alt': 'The Coach demonstrating {exercise}, seen from the front',
-  'viewer.still.side.alt': 'The Coach demonstrating {exercise}, seen from the side',
+  'viewer.still.side.alt': 'The Coach demonstrating {exercise}, seen from the Coach\'s left side',
   'viewer.still.back.alt': 'The Coach demonstrating {exercise}, seen from the back',
   'viewer.play': 'Play',
   'viewer.pause': 'Pause',

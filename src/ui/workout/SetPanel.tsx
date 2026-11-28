@@ -1,6 +1,6 @@
 'use client';
 
-import type { Ref } from 'react';
+import { useId, type Ref } from 'react';
 
 import type { ExerciseEntry } from '@/catalog';
 import type { ExercisingView } from '@/workout-engine';
@@ -43,6 +43,8 @@ export function SetPanel({
   headingRef,
   coachName = null,
 }: SetPanelProps) {
+  const repsLegendId = useId();
+  const invalidId = useId();
   const { slot, timer } = view;
   const parsed = timer.kind === 'reps' ? parseActualReps(text) : null;
   const invalid = timer.kind === 'reps' && parsed === null;
@@ -89,7 +91,7 @@ export function SetPanel({
 
       {timer.kind === 'reps' ? (
         <fieldset className={styles.reps}>
-          <legend className={styles.repsLegend}>{t('workout.reps.label')}</legend>
+          <legend id={repsLegendId} className={styles.repsLegend}>{t('workout.reps.label')}</legend>
           <button
             type="button"
             className={styles.button}
@@ -97,7 +99,7 @@ export function SetPanel({
             disabled={parsed === null || parsed <= minActualReps}
             onClick={() => step(-1)}
           >
-            −
+            <span aria-hidden="true">−</span>
           </button>
           <input
             className={styles.repsInput}
@@ -106,8 +108,9 @@ export function SetPanel({
             min={minActualReps}
             max={maxActualReps}
             step={1}
-            aria-label={t('workout.reps.label')}
-            aria-invalid={invalid}
+            aria-labelledby={repsLegendId}
+            aria-invalid={invalid ? 'true' : 'false'}
+            aria-describedby={invalid ? invalidId : undefined}
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
@@ -118,7 +121,7 @@ export function SetPanel({
             disabled={parsed === null || parsed >= maxActualReps}
             onClick={() => step(1)}
           >
-            +
+            <span aria-hidden="true">+</span>
           </button>
         </fieldset>
       ) : (
@@ -130,7 +133,11 @@ export function SetPanel({
         </>
       )}
       <div role="status">
-        {invalid ? <p className={styles.invalid}>{t('workout.reps.invalid')}</p> : null}
+        {invalid ? (
+          <p id={invalidId} className={styles.invalid}>
+            {t('workout.reps.invalid')}
+          </p>
+        ) : null}
       </div>
 
       <button

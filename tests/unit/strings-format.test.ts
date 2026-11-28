@@ -44,6 +44,7 @@ const workoutTemplates: ReadonlyArray<readonly [TemplateId, readonly string[]]> 
   ['workout.rest.next', ['exercise', 'number', 'count', 'target']],
   ['workout.announce.set', ['number', 'count', 'exercise']],
   ['workout.announce.rest', ['exercise']],
+  ['workout.announce.setFinished', ['exercise', 'number', 'count']],
   ['summary.outcome', ['outcome']],
   ['summary.setsConfirmed', ['count']],
   ['summary.setsSkipped', ['count']],

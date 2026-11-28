@@ -59,6 +59,7 @@ export type { CoachAppearance } from './logic/appearance';
 
 import { detectWebGL2 } from './browser/detect-webgl';
 import { fetchCoachAsset } from './browser/fetch-coach-asset';
+import { readReducedMotion } from './browser/reduced-motion';
 import { useViewerEnvironment } from './browser/useViewerEnvironment';
 import { CameraControls, rotateStepDeg, tiltStepDeg } from './controls/CameraControls';
 import controlStyles from './controls/controls.module.css';
@@ -173,7 +174,7 @@ export function ViewerIsland({ exercise, hold = false, appearance = defaultAppea
   const [applied, setApplied] = useState<AppliedReport | null>(null);
   const [download, setDownload] = useState<{ readonly attempt: number; readonly buffer: ArrayBuffer } | null>(null);
   const areaRef = useRef<HTMLDivElement>(null);
-  const { pageHidden, inView, reducedMotion } = useViewerEnvironment(areaRef);
+  const { pageHidden, inView } = useViewerEnvironment(areaRef);
 
   const attempt = attemptOf(phase);
   const assetAttempt = wantsCoachAsset(phase) ? attempt : null;
@@ -182,13 +183,14 @@ export function ViewerIsland({ exercise, hold = false, appearance = defaultAppea
   // One controller per load attempt, created only once the probe has passed,
   // so `reducedMotion` is the browser's real value (Requirements 8.1, 11.1).
   // The controller keeps the value it was created with for the whole attempt,
-  // so `reducedMotion` is deliberately not a dependency. Attempt 0 is the
+  // so the preference is not a dependency; it is read from `matchMedia` at
+  // creation, never from the server-rendered hook value. Attempt 0 is the
   // no-WebGL2 Still_Fallback, which needs no controller.
   const controller = useMemo<ViewerController | null>(
     () =>
       attempt === null || attempt === 0
         ? null
-        : createViewerController({ reducedMotion, fovDeg: cameraFovDeg, near: cameraNearM }),
+        : createViewerController({ reducedMotion: readReducedMotion(), fovDeg: cameraFovDeg, near: cameraNearM }),
     [attempt],
   );
 
@@ -339,6 +341,7 @@ export function ViewerIsland({ exercise, hold = false, appearance = defaultAppea
         {sceneAttempt !== null && controller !== null && (
           <div
             className={styles.stage}
+            data-viewer-stage
             role={ready ? 'img' : undefined}
             aria-label={ready ? format('viewer.coachLabel', { exercise: exerciseName }) : undefined}
           >

@@ -146,7 +146,11 @@ function stepRules(
   return rules;
 }
 
-/** The rules one Routine_Entry breaks on its own, before its steps. */
+/**
+ * The rules one Routine_Entry breaks on its own, before its steps.
+ * `routine-steps-empty` fires only when both `steps` and `coolDown` are empty
+ * or missing; `routine-cool-down-empty` fires whenever `coolDown` is.
+ */
 function routineRules(
   routine: RoutineDraft,
   seenIds: Set<string>,
@@ -169,12 +173,12 @@ function routineRules(
   if (isBlank(slug) || !slugPattern.test(slug)) rules.push('routine-slug-format');
 
   if (isBlank(routine.nameId)) rules.push('routine-name-missing');
-  if (routine.steps === undefined || routine.steps.length === 0) {
-    rules.push('routine-steps-empty');
-  }
-  if (routine.coolDown === undefined || routine.coolDown.length === 0) {
-    rules.push('routine-cool-down-empty');
-  }
+  const stepsEmpty = routine.steps === undefined || routine.steps.length === 0;
+  const coolDownEmpty = routine.coolDown === undefined || routine.coolDown.length === 0;
+  // A Routine may hold only the Cool-down, so empty steps break the Catalog
+  // only when the Cool-down is empty too.
+  if (stepsEmpty && coolDownEmpty) rules.push('routine-steps-empty');
+  if (coolDownEmpty) rules.push('routine-cool-down-empty');
 
   return rules;
 }

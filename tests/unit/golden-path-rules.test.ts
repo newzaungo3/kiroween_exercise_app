@@ -749,13 +749,13 @@ describe('the docs of the golden-path ticket', () => {
     expect(readRepoFile('.kiro/steering/tech.md')).toContain('npm run test:smoke');
   });
 
-  it('the structure steering lists the CI_Workflow, the Smoke_Test and ADRs 0001–0005 and names the ticket', () => {
+  it('the structure steering lists the CI_Workflow, the Smoke_Test and ADRs 0001–0006 and names the ticket', () => {
     const structure = readRepoFile('.kiro/steering/structure.md');
     expect(structure).toMatch(/[├└]── \.github\//);
     expect(structure).toMatch(/[├└]── workflows\//);
     expect(structure).toMatch(/[├└]── ci\.yml\b/);
     expect(structure).toMatch(/[├└]── golden-path\.spec\.ts\b/);
-    expect(structure).toMatch(/[├└]── adr\/\s+#[^\n]*0001–0005/);
+    expect(structure).toMatch(/[├└]── adr\/\s+#[^\n]*0001–0006/);
     expect(structure).toContain('14-golden-path-smoke-test');
   });
 });

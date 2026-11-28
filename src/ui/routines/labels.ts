@@ -77,6 +77,14 @@ export function stepLine(step: RoutineStep): string {
   ].join(' · ');
 }
 
+/**
+ * Whether the Routine detail screen shows the "Exercises" heading and list.
+ * A stretch-only Routine has no Exercises, so the block is omitted.
+ */
+export function showsStepsHeading(routine: RoutineEntry): boolean {
+  return routine.steps.length > 0;
+}
+
 /** The Exercise_Entry a step refers to. Throws if the Catalog lacks it. */
 export function entryOfStep(step: RoutineStep): ExerciseEntry {
   const entry = findEntryById(step.entryId);

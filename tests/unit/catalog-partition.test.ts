@@ -51,16 +51,22 @@ describe('the Kind partition', () => {
     );
   });
 
-  it('the Exercises are Grave Rise, Skeleton Jacks, Coffin Push in order', () => {
+  it('the Exercises are Grave Rise, Skeleton Jacks, Coffin Push, Crypt Crunch, Zombie Burpee in order', () => {
     expect(exercises.map((e) => e.slug)).toEqual([
       'grave-rise',
       'skeleton-jacks',
       'coffin-push',
+      'crypt-crunch',
+      'zombie-burpee',
     ]);
   });
 
-  it('the Stretches are Gravestone Lean, Bat Hang in order', () => {
-    expect(stretches.map((e) => e.slug)).toEqual(['gravestone-lean', 'bat-hang']);
+  it("the Stretches are Gravestone Lean, Bat Hang, Grave Digger's Stretch in order", () => {
+    expect(stretches.map((e) => e.slug)).toEqual([
+      'gravestone-lean',
+      'bat-hang',
+      'grave-diggers-stretch',
+    ]);
   });
 
   it('every shipped entry is in exactly one of the Exercises and the Stretches', () => {

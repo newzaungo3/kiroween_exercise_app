@@ -4,6 +4,7 @@ import { findRoutine } from '@/catalog';
 import type { RoutineEntry } from '@/catalog';
 import {
   advance,
+  candyFor,
   confirmSet,
   startWorkout,
   workoutView,
@@ -114,6 +115,34 @@ describe('the Workout engine', () => {
     expect(summary.setsConfirmed).toBe(9);
     expect(summary.setsSkipped).toBe(0);
     expect(summary.candyEarned).toBe(14);
+    expect(summary.outcome).toBe('completed');
+  });
+
+  it('a full Moonlight Stretch run confirms 6 Sets and earns the Completion_Bonus', () => {
+    const moonlight = findRoutine('moonlight-stretch');
+    expect(moonlight).toBeDefined();
+    if (!moonlight) return;
+
+    let clock = 0;
+    let w = startWorkout(moonlight, clock);
+    for (let guard = 0; guard < 100; guard += 1) {
+      const view = workoutView(w);
+      if (view.phase === 'summary') break;
+      if (view.phase === 'resting') {
+        clock += view.restRemainingMs;
+        w = advance(w, clock);
+        continue;
+      }
+      if (view.phase !== 'exercising') throw new Error(`unexpected phase ${view.phase}`);
+      clock += 1000;
+      if (view.timer.kind === 'seconds') clock += view.timer.remainingMs;
+      w = confirmSet(w, clock);
+    }
+    const summary = workoutView(w) as SummaryView;
+    expect(summary.phase).toBe('summary');
+    expect(summary.setsConfirmed).toBe(6);
+    expect(summary.setsSkipped).toBe(0);
+    expect(summary.candyEarned).toBe(candyFor(6, 6));
     expect(summary.outcome).toBe('completed');
   });
 

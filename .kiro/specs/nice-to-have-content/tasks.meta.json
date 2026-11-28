@@ -1,0 +1,449 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the new identifiers to `src/ui/strings.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923556
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860935063
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860980829
+      }
+    ],
+    "2.1 Append Crypt_Crunch and Zombie_Burpee to `src/catalog/exercises.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923598
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860985874
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861027011
+      }
+    ],
+    "2.2 Append Grave_Diggers_Stretch to `src/catalog/exercises.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923640
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861027674
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861063020
+      }
+    ],
+    "3.1 Narrow `routine-steps-empty` in `src/catalog/validate.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923666
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861068001
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861093664
+      }
+    ],
+    "3.2 Update the `routine-steps-empty` example and extend the validation-completeness property in `tests/unit/catalog.test.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923693
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861094250
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861171964
+      }
+    ],
+    "3.3 Run the Catalog validation tests": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923723
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861172153
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861227609
+      }
+    ],
+    "4.1 Append Witching_Hour and Moonlight_Stretch to `src/catalog/routines.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923749
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861178619
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861227041
+      }
+    ],
+    "4.4 Run the Catalog and Workout_Engine tests": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923778
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861232612
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861274759
+      }
+    ],
+    "5. Checkpoint - Catalog and Workout_Engine content": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923819
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861275109
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861280392
+      }
+    ],
+    "6.1 Add a pure predicate and update `RoutineDetailScreen.tsx`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923845
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861280884
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861315737
+      }
+    ],
+    "6.3 Run the UI and type-check": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923875
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861320052
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861362901
+      }
+    ],
+    "7.1 Write `docs/adr/0006-routine-may-be-stretch-only.md`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923903
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861321152
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861360687
+      }
+    ],
+    "7.2 Update the CONTEXT.md **Routine** glossary entry": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923933
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861321945
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861361474
+      }
+    ],
+    "7.3 Update `.kiro/steering/structure.md`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923958
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861322486
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861362308
+      }
+    ],
+    "8.1 Update `tests/unit/coach-assets.test.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860923985
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861367856
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861401738
+      }
+    ],
+    "8.2 Update the ADR-counting rule in `tests/unit/repository-rules.test.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860924014
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861368899
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861401957
+      }
+    ],
+    "8.3 Update the structure-steering range check in `tests/unit/golden-path-rules.test.ts`": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860924043
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861369433
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861402582
+      }
+    ],
+    "8.4 Run the full documentation and count checks": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860924069
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861407092
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861437072
+      }
+    ],
+    "9. Final checkpoint - full verification": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860924130
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861437612
+      },
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861510334
+      }
+    ],
+    "10.1 Ask the user, then commit": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860924160
+      },
+      {
+        "executionId": "3e61f8b5-e33a-42a5-86c9-21b3348b898d",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795863590538
+      }
+    ],
+    "1. Strings for the new content": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795860980877
+      }
+    ],
+    "2. The three new Exercise_Entries": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861063064
+      }
+    ],
+    "3. The relaxed `routine-steps-empty` rule": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861227640
+      }
+    ],
+    "4. The two new Routine_Entries": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861274813
+      }
+    ],
+    "7. Documentation: ADR 0006, CONTEXT.md and steering": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861362346
+      }
+    ],
+    "6. The Routine_Detail_Screen's conditional Exercises block": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861362925
+      }
+    ],
+    "8. Update the existing count and range checks": [
+      {
+        "executionId": "0c92405e-0498-4a5e-a5d4-5066db77f2f4",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795861437129
+      }
+    ],
+    "2.3 Write unit tests for the three new Exercise_Entries": [
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862453369
+      },
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862517024
+      }
+    ],
+    "4.3 Write unit tests for the Workout_Engine over the two new Routines": [
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862453449
+      },
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862517786
+      }
+    ],
+    "6.2 Write a property test for `showsStepsHeading` and an example test for Moonlight_Stretch's rendered output": [
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862453553
+      },
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862518597
+      }
+    ],
+    "7.4 Write a shape check for ADR 0006": [
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862453810
+      },
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862519403
+      }
+    ],
+    "4.2 Write unit tests for the two new Routine_Entries' content and length estimate": [
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862520218
+      },
+      {
+        "executionId": "99ca6e5b-ce52-45ba-80e2-b54550b844c3",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795862578531
+      }
+    ]
+  }
+}

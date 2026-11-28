@@ -146,6 +146,8 @@ const en = {
   'muscleGroup.back.name': 'Back',
 
   'routine.graveyardShift.name': 'Graveyard Shift',
+  'routine.witchingHour.name': 'Witching Hour',
+  'routine.moonlightStretch.name': 'Moonlight Stretch',
 
   'routine.title': '{routine} · Spooky Coach',
   'routine.length.one': 'About {minutes} minute',
@@ -317,6 +319,49 @@ const en = {
   'exercise.batHang.cue3': 'Breathe slowly.',
   'exercise.batHang.safety1': 'Stretch only to a gentle pull and stop if you feel pain.',
   'exercise.batHang.safety2': 'Roll up slowly so you do not feel dizzy.',
+
+  'exercise.cryptCrunch.name': 'Crypt Crunch',
+  'exercise.cryptCrunch.realName': 'Reverse crunch',
+  'exercise.cryptCrunch.step1':
+    'Lie on your back with your knees bent and your feet flat on the floor.',
+  'exercise.cryptCrunch.step2': 'Reach your arms long toward your knees.',
+  'exercise.cryptCrunch.step3':
+    'Curl your shoulder blades up off the floor while your lower back stays down.',
+  'exercise.cryptCrunch.step4': 'Hold for a moment, then lower slowly to the floor.',
+  'exercise.cryptCrunch.cue1': 'Keep your lower back on the floor.',
+  'exercise.cryptCrunch.cue2': 'Reach your fingers toward your knees.',
+  'exercise.cryptCrunch.cue3': 'Breathe out as you curl up.',
+  'exercise.cryptCrunch.safety1': 'Stop if your neck or lower back hurts.',
+  'exercise.cryptCrunch.safety2': 'Keep each rep small and controlled.',
+
+  'exercise.zombieBurpee.name': 'Zombie Burpee',
+  'exercise.zombieBurpee.realName': 'No-push-up burpee',
+  'exercise.zombieBurpee.step1': 'Stand with your feet shoulder-width apart.',
+  'exercise.zombieBurpee.step2': 'Squat down and place your hands on the floor in front of you.',
+  'exercise.zombieBurpee.step3':
+    'Hop or step your feet back to a plank, then hop or step them in again.',
+  'exercise.zombieBurpee.step4': 'Stand up tall and finish with a small jump.',
+  'exercise.zombieBurpee.cue1': 'Keep your hands planted through each hop.',
+  'exercise.zombieBurpee.cue2': 'Land softly on your feet.',
+  'exercise.zombieBurpee.cue3': 'Keep your back long in the plank.',
+  'exercise.zombieBurpee.safety1': 'Stop if your wrists, knees or back hurt.',
+  'exercise.zombieBurpee.safety2': 'Step instead of hopping if a jump feels like too much.',
+
+  'exercise.graveDiggersStretch.name': "Grave Digger's Stretch",
+  'exercise.graveDiggersStretch.realName': 'Standing quad stretch',
+  'exercise.graveDiggersStretch.step1': 'Stand tall and shift your weight onto your right leg.',
+  'exercise.graveDiggersStretch.step2':
+    'Bend your left knee and hold your left ankle with your left hand behind you.',
+  'exercise.graveDiggersStretch.step3':
+    'Hold for the full time, then lower your left foot to the floor.',
+  'exercise.graveDiggersStretch.step4':
+    'Shift onto your left leg and repeat with your right ankle and your right hand.',
+  'exercise.graveDiggersStretch.cue1': 'Keep your knee pointing down, not out to the side.',
+  'exercise.graveDiggersStretch.cue2': 'Let your free arm float out for balance.',
+  'exercise.graveDiggersStretch.cue3': 'Breathe slowly.',
+  'exercise.graveDiggersStretch.safety1':
+    'Stretch only to a gentle pull and stop if you feel pain.',
+  'exercise.graveDiggersStretch.safety2': 'Hold on to a wall if your balance feels shaky.',
 
   'viewer.region.label': 'Coach demonstration',
   'viewer.coachLabel': 'The skeleton Coach demonstrating {exercise}',

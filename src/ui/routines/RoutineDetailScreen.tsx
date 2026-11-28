@@ -11,7 +11,14 @@ import type { RoutineEntry, RoutineStep } from '@/catalog';
 
 import { exerciseName, exercisePath } from '../exercises/labels';
 import { t } from '../strings';
-import { entryOfStep, lengthLabel, routineName, stepLine, workoutPath } from './labels';
+import {
+  entryOfStep,
+  lengthLabel,
+  routineName,
+  showsStepsHeading,
+  stepLine,
+  workoutPath,
+} from './labels';
 import styles from './RoutineDetailScreen.module.css';
 
 export interface RoutineDetailScreenProps {
@@ -44,8 +51,12 @@ export function RoutineDetailScreen({ routine }: RoutineDetailScreenProps) {
       </Link>
       <h1 className={styles.title}>{routineName(routine)}</h1>
       <p className={styles.length}>{lengthLabel(routine)}</p>
-      <h2 className={styles.heading}>{t('routine.detail.steps.heading')}</h2>
-      <StepList steps={routine.steps} />
+      {showsStepsHeading(routine) ? (
+        <>
+          <h2 className={styles.heading}>{t('routine.detail.steps.heading')}</h2>
+          <StepList steps={routine.steps} />
+        </>
+      ) : null}
       <h2 className={styles.heading}>{t('routine.detail.coolDown.heading')}</h2>
       <StepList steps={routine.coolDown} />
       <Link className={styles.start} href={workoutPath(routine)}>

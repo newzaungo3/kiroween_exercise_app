@@ -65,4 +65,46 @@ describe('Set_Slots follow the Routine', () => {
     expect(slots).toHaveLength(9);
     expect(slots.map((slot) => slot.entryId)).toEqual(expectedIds);
   });
+
+  // **Validates: Requirements 6.2**
+  it('Witching Hour has 13 Set_Slots in order, Exercises then the Cool-down', () => {
+    const routine = findRoutine('witching-hour');
+    expect(routine).toBeDefined();
+    if (!routine) return;
+
+    const order = [
+      ['grave-rise', 2],
+      ['skeleton-jacks', 2],
+      ['coffin-push', 2],
+      ['crypt-crunch', 2],
+      ['zombie-burpee', 2],
+      ['gravestone-lean', 1],
+      ['bat-hang', 1],
+      ['grave-diggers-stretch', 1],
+    ] as const;
+    const expectedIds = order.flatMap(([id, count]) => Array.from({ length: count }, () => id));
+
+    const slots = buildSetSlots(routine);
+    expect(slots).toHaveLength(13);
+    expect(slots.map((slot) => slot.entryId)).toEqual(expectedIds);
+  });
+
+  // **Validates: Requirements 6.3**
+  it('Moonlight Stretch has 6 Set_Slots that start on the first Cool-down Set', () => {
+    const routine = findRoutine('moonlight-stretch');
+    expect(routine).toBeDefined();
+    if (!routine) return;
+
+    const order = [
+      ['gravestone-lean', 2],
+      ['bat-hang', 2],
+      ['grave-diggers-stretch', 2],
+    ] as const;
+    const expectedIds = order.flatMap(([id, count]) => Array.from({ length: count }, () => id));
+
+    const slots = buildSetSlots(routine);
+    expect(slots).toHaveLength(6);
+    expect(slots.map((slot) => slot.entryId)).toEqual(expectedIds);
+    expect(slots[0]?.setNumber).toBe(1);
+  });
 });

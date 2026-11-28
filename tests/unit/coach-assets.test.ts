@@ -141,9 +141,9 @@ const representativeAspects = [0.8, 1.125, 1.6, 2.4] as const;
 
 describe('Coach_Asset and Still_Image delivery', () => {
   it('every Coach_Asset and Still_Image in the Catalog is a file under public/', () => {
-    expect(coachAssets).toHaveLength(5);
-    expect(stillImages).toHaveLength(15);
-    expect(catalogAssets).toHaveLength(20);
+    expect(coachAssets).toHaveLength(8);
+    expect(stillImages).toHaveLength(24);
+    expect(catalogAssets).toHaveLength(32);
     const missing = catalogAssets
       .filter((asset) => {
         const absolute = path.join(root, repositoryPath(asset.path));

@@ -1,7 +1,11 @@
+import fc from 'fast-check';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { findRoutine, type RoutineEntry } from '@/catalog';
-import { countLabel, lengthLabel, stepLine } from '@/ui/routines/labels';
+import { findRoutine, routines, type RoutineEntry } from '@/catalog';
+import { RoutineDetailScreen } from '@/ui/routines/RoutineDetailScreen';
+import { countLabel, lengthLabel, showsStepsHeading, stepLine } from '@/ui/routines/labels';
 
 function graveyardShift(): RoutineEntry {
   const routine = findRoutine('graveyard-shift');
@@ -42,5 +46,43 @@ describe('Routine labels', () => {
     const graveRise = graveyardShift().steps.find((step) => step.entryId === 'grave-rise');
     if (graveRise === undefined) throw new Error('Grave Rise is missing from the Routine');
     expect(stepLine(graveRise)).toBe('3 Sets · 10 reps · Rest 30 seconds');
+  });
+});
+
+function renderDetail(routine: RoutineEntry): string {
+  return renderToStaticMarkup(createElement(RoutineDetailScreen, { routine }));
+}
+
+function shippedRoutine(slug: string): RoutineEntry {
+  const routine = findRoutine(slug);
+  if (routine === undefined) throw new Error(`${slug} is missing from the Catalog`);
+  return routine;
+}
+
+describe('Routine detail Exercises block', () => {
+  // Feature: nice-to-have-content, Property 2: The Routine_Detail_Screen shows the Exercises block exactly when steps is non-empty
+  // **Validates: Requirements 6.6, 6.7**
+  it('a Routine shows the Exercises block exactly when it has Exercise steps', () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...routines), (routine) => {
+        expect(showsStepsHeading(routine)).toBe(routine.steps.length > 0);
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  it('Moonlight Stretch shows the Cool-down but no Exercises heading or list', () => {
+    const html = renderDetail(shippedRoutine('moonlight-stretch'));
+    expect(html).not.toContain('>Exercises</h2>');
+    expect(html).toContain('>Cool-down</h2>');
+    expect(html.match(/<ol/g)).toHaveLength(1);
+    expect(html.match(/<li/g)).toHaveLength(3);
+  });
+
+  it('Graveyard Shift shows both the Exercises block and the Cool-down', () => {
+    const html = renderDetail(graveyardShift());
+    expect(html).toContain('>Exercises</h2>');
+    expect(html).toContain('>Cool-down</h2>');
+    expect(html.match(/<ol/g)).toHaveLength(2);
   });
 });

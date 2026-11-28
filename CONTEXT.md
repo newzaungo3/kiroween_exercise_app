@@ -30,7 +30,7 @@ _Avoid_: Move, pose, activity
 An Exercise held for seconds rather than counted in reps. Shown in its own section of the app.
 
 **Routine**:
-A fixed, ordered list of Exercises, each with a target number of Sets, ending in a Cool-down. The only way to earn Candy.
+A fixed, ordered list of Exercises, each with a target number of Sets, ending in a Cool-down. A Routine may hold only the Cool-down. The only way to earn Candy.
 _Avoid_: Program, plan, playlist
 
 **Cool-down**:

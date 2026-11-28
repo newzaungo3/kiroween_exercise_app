@@ -8,9 +8,12 @@ import {
   entries,
   exerciseSlugs,
   exercises,
+  findEntryById,
   findExercise,
+  findRoutine,
   findStretch,
   muscleGroups,
+  routines,
   stillViews,
   stretches,
   stretchSlugs,
@@ -59,6 +62,8 @@ interface RuleExample {
   readonly entries: readonly ExerciseDraft[];
   readonly routines?: readonly RoutineDraft[];
   readonly violation: CatalogViolation;
+  /** Violations of other rules the same broken content also reports, after `violation`. */
+  readonly alsoReports?: readonly CatalogViolation[];
 }
 
 const base = validEntry('grave-rise');
@@ -232,10 +237,11 @@ const ruleExamples: readonly RuleExample[] = [
   },
   {
     rule: 'routine-steps-empty',
-    description: 'a Routine_Entry with no Routine_Steps',
+    description: 'a Routine_Entry with no Routine_Steps and no Cool-down',
     entries: baseEntries,
-    routines: [{ ...routine, steps: [] }],
+    routines: [{ ...routine, steps: [], coolDown: [] }],
     violation: { subjectId: 'graveyard-shift', rule: 'routine-steps-empty' },
+    alsoReports: [{ subjectId: 'graveyard-shift', rule: 'routine-cool-down-empty' }],
   },
   {
     rule: 'routine-cool-down-empty',
@@ -850,7 +856,7 @@ describe('Catalog', () => {
     expect(validateCatalog(catalogContent)).toEqual([]);
   });
 
-  it('the Catalog holds three Exercises and two Stretches in order', () => {
+  it('the Catalog holds five Exercises and three Stretches in order', () => {
     const summary = (list: readonly (typeof entries)[number][]) =>
       list.map((entry) => ({
         name: t(entry.nameId),
@@ -886,6 +892,22 @@ describe('Catalog', () => {
         muscleGroups: ['chest', 'triceps', 'shoulders', 'core'],
         target: { reps: 8 },
       },
+      {
+        name: 'Crypt Crunch',
+        realName: 'Reverse crunch',
+        kind: 'exercise',
+        difficulty: 'beginner',
+        muscleGroups: ['core'],
+        target: { reps: 10 },
+      },
+      {
+        name: 'Zombie Burpee',
+        realName: 'No-push-up burpee',
+        kind: 'exercise',
+        difficulty: 'intermediate',
+        muscleGroups: ['quads', 'glutes', 'shoulders', 'core'],
+        target: { reps: 10 },
+      },
     ]);
     expect(summary(stretches)).toEqual([
       {
@@ -904,8 +926,16 @@ describe('Catalog', () => {
         muscleGroups: ['hamstrings', 'back', 'calves'],
         target: { seconds: 30 },
       },
+      {
+        name: "Grave Digger's Stretch",
+        realName: 'Standing quad stretch',
+        kind: 'stretch',
+        difficulty: 'beginner',
+        muscleGroups: ['quads'],
+        target: { seconds: 30 },
+      },
     ]);
-    expect(entries).toHaveLength(5);
+    expect(entries).toHaveLength(8);
   });
 
   it('every Stretch has a Safety_Note about a gentle pull and stopping at pain', () => {
@@ -936,8 +966,14 @@ describe('Catalog', () => {
   });
 
   it('an Exercise_Entry is found by its slug and Kind, and an unknown or wrong-Kind slug finds nothing', () => {
-    expect(exerciseSlugs()).toEqual(['grave-rise', 'skeleton-jacks', 'coffin-push']);
-    expect(stretchSlugs()).toEqual(['gravestone-lean', 'bat-hang']);
+    expect(exerciseSlugs()).toEqual([
+      'grave-rise',
+      'skeleton-jacks',
+      'coffin-push',
+      'crypt-crunch',
+      'zombie-burpee',
+    ]);
+    expect(stretchSlugs()).toEqual(['gravestone-lean', 'bat-hang', 'grave-diggers-stretch']);
     expect(findExercise('grave-rise')).toBe(exercises[0]);
     expect(findStretch('bat-hang')).toBe(stretches[1]);
     // A Stretch is not an Exercise to the Exercise lookup, and the reverse.
@@ -950,6 +986,81 @@ describe('Catalog', () => {
     }
   });
 
+  it.each([
+    {
+      id: 'crypt-crunch',
+      kind: 'exercise',
+      difficulty: 'beginner',
+      target: { reps: 10 },
+      asset: '/assets/coach/coach_crypt_crunch.glb',
+      stillBase: 'crypt_crunch',
+    },
+    {
+      id: 'zombie-burpee',
+      kind: 'exercise',
+      difficulty: 'intermediate',
+      target: { reps: 10 },
+      asset: '/assets/coach/coach_zombie_burpee.glb',
+      stillBase: 'zombie_burpee',
+    },
+    {
+      id: 'grave-diggers-stretch',
+      kind: 'stretch',
+      difficulty: 'beginner',
+      target: { seconds: 30 },
+      asset: '/assets/coach/coach_stretch_quad_hold.glb',
+      stillBase: 'stretch_quad_hold',
+    },
+  ])('the shipped $id entry has its Kind, Difficulty, target, Coach_Asset and Still_Images', (expected) => {
+    const entry = findEntryById(expected.id);
+    expect(entry).toBeDefined();
+    expect(entry?.slug).toBe(expected.id);
+    expect(entry?.kind).toBe(expected.kind);
+    expect(entry?.difficulty).toBe(expected.difficulty);
+    expect(entry?.target).toEqual(expected.target);
+    expect(entry?.coach.asset).toBe(expected.asset);
+    expect(entry?.stills).toEqual({
+      front: `/assets/coach/stills/${expected.stillBase}_front.png`,
+      side: `/assets/coach/stills/${expected.stillBase}_side.png`,
+      back: `/assets/coach/stills/${expected.stillBase}_back.png`,
+    });
+  });
+
+  it('Witching Hour holds all five Exercises, then a Cool-down of all three Stretches', () => {
+    const witchingHour = findRoutine('witching-hour');
+    expect(witchingHour?.id).toBe('witching-hour');
+    expect(witchingHour?.nameId).toBe('routine.witchingHour.name');
+    expect(witchingHour?.steps).toEqual([
+      { entryId: 'grave-rise', sets: 2, target: { reps: 10 }, restSeconds: 30 },
+      { entryId: 'skeleton-jacks', sets: 2, target: { reps: 20 }, restSeconds: 30 },
+      { entryId: 'coffin-push', sets: 2, target: { reps: 8 }, restSeconds: 30 },
+      { entryId: 'crypt-crunch', sets: 2, target: { reps: 10 }, restSeconds: 30 },
+      { entryId: 'zombie-burpee', sets: 2, target: { reps: 10 }, restSeconds: 30 },
+    ]);
+    expect(witchingHour?.coolDown).toEqual([
+      { entryId: 'gravestone-lean', sets: 1, target: { seconds: 30 }, restSeconds: 10 },
+      { entryId: 'bat-hang', sets: 1, target: { seconds: 30 }, restSeconds: 10 },
+      { entryId: 'grave-diggers-stretch', sets: 1, target: { seconds: 30 }, restSeconds: 10 },
+    ]);
+  });
+
+  it('Moonlight Stretch holds no Exercises and a Cool-down of all three Stretches', () => {
+    const moonlight = findRoutine('moonlight-stretch');
+    expect(moonlight?.id).toBe('moonlight-stretch');
+    expect(moonlight?.nameId).toBe('routine.moonlightStretch.name');
+    expect(moonlight?.steps).toEqual([]);
+    expect(moonlight?.coolDown).toEqual([
+      { entryId: 'gravestone-lean', sets: 2, target: { seconds: 30 }, restSeconds: 10 },
+      { entryId: 'bat-hang', sets: 2, target: { seconds: 30 }, restSeconds: 10 },
+      { entryId: 'grave-diggers-stretch', sets: 2, target: { seconds: 30 }, restSeconds: 10 },
+    ]);
+  });
+
+  it('the shipped Catalog holds the three Routines and still passes validation', () => {
+    expect(routines.map((r) => r.slug)).toEqual(['graveyard-shift', 'witching-hour', 'moonlight-stretch']);
+    expect(validateCatalog(catalogContent)).toEqual([]);
+  });
+
   it('there is one broken example for every Catalog rule', () => {
     expect(ruleExamples.map((e) => e.rule).sort()).toEqual([...allRules].sort());
   });
@@ -959,7 +1070,13 @@ describe('Catalog', () => {
   });
 
   it.each(ruleExamples)('Catalog validation reports $rule: $description', (example) => {
-    expect(validateCatalog(draftOf(example))).toEqual([example.violation]);
+    expect(validateCatalog(draftOf(example))).toEqual([example.violation, ...(example.alsoReports ?? [])]);
+  });
+
+  it('a stretch-only Routine_Entry with an empty or missing steps list passes validation', () => {
+    for (const steps of [[], undefined] as const) {
+      expect(validateCatalog({ entries: baseEntries, routines: [{ ...routine, steps }] })).toEqual([]);
+    }
   });
 
   it('Catalog validation reports a Stretch among the Routine steps as step-entry-kind', () => {
@@ -973,6 +1090,8 @@ describe('Catalog', () => {
   });
 
   // Feature: catalog-and-stretches, Property 1: Catalog validation reports exactly the broken rules
+  // Feature: nice-to-have-content, Property 1: Empty steps violation requires an empty Cool-down
+  // **Validates: Requirements 7.1, 7.2, 7.3, 7.4**
   // **Validates: Requirements 1.2, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13**
   it('Catalog validation reports exactly the broken rules', () => {
     fc.assert(
@@ -1024,7 +1143,14 @@ describe('Catalog', () => {
           );
           let current = applied.result;
           const subjectId = current.id === undefined || current.id === '' ? `routine#${ri}` : current.id;
-          for (const rule of applied.injected) expected.push({ subjectId, rule });
+          // routine-steps-empty is reported only when the Cool-down is empty too,
+          // so it is predicted from the final lists, not from the injected breakage.
+          for (const rule of applied.injected) {
+            if (rule !== 'routine-steps-empty') expected.push({ subjectId, rule });
+          }
+          if ((current.steps ?? []).length === 0 && (current.coolDown ?? []).length === 0) {
+            expected.push({ subjectId, rule: 'routine-steps-empty' });
+          }
 
           for (const list of ['steps', 'coolDown'] as const) {
             const steps = current[list] ?? [];

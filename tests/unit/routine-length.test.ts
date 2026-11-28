@@ -76,6 +76,29 @@ describe('the Routine length estimate', () => {
     expect(routineMinutes(routine)).toBe(10);
   });
 
+  // **Validates: Requirements 6.1**
+  it('Witching Hour is 768 seconds and rounds to 13 minutes', () => {
+    const routine = findRoutine('witching-hour');
+    expect(routine).toBeDefined();
+    if (!routine) return;
+
+    expect(routineSeconds(routine)).toBe(768);
+    expect(routineSeconds(routine)).toBeGreaterThan(0);
+    expect(routineMinutes(routine)).toBe(13);
+  });
+
+  // **Validates: Requirements 6.1**
+  it('Moonlight Stretch is 240 seconds and rounds to 4 minutes', () => {
+    const routine = findRoutine('moonlight-stretch');
+    expect(routine).toBeDefined();
+    if (!routine) return;
+
+    expect(routine.steps).toEqual([]);
+    expect(routineSeconds(routine)).toBe(240);
+    expect(routineSeconds(routine)).toBeGreaterThan(0);
+    expect(routineMinutes(routine)).toBe(4);
+  });
+
   // **Validates: Requirements 3.5**
   it('Graveyard Shift ends with a Cool-down of Stretches', () => {
     const routine = findRoutine('graveyard-shift');

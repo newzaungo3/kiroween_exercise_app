@@ -654,15 +654,15 @@ describe('repository rules', () => {
     expect(findings).toEqual([]);
   });
 
-  // The glossary (CONTEXT.md), ADRs 0001-0004 and docs/agents/ are tracked and
+  // The glossary (CONTEXT.md), ADRs 0001-0006 and docs/agents/ are tracked and
   // never gitignored, so the public Repository holds the docs the steering cites.
   it('domain docs are committed', slow, () => {
     const tracked = trackedFiles();
-    const adrs = tracked.filter((file) => /^docs\/adr\/000[1-4]-.+\.md$/.test(file));
+    const adrs = tracked.filter((file) => /^docs\/adr\/000[1-6]-.+\.md$/.test(file));
     const agentDocs = walk('docs/agents');
 
     expect(tracked).toContain('CONTEXT.md');
-    expect(adrs).toHaveLength(4);
+    expect(adrs).toHaveLength(6);
     expect(agentDocs.length).toBeGreaterThan(0);
     expect(agentDocs.filter((file) => !tracked.includes(file))).toEqual([]);
     expect(gitIgnored(['CONTEXT.md', ...adrs, ...agentDocs])).toEqual([]);
@@ -720,5 +720,33 @@ describe('repository rules', () => {
       const exists = existsSync(path.join(root, folder));
       expect({ folder, listed: tree.paths.includes(folder) }).toEqual({ folder, listed: exists });
     }
+  });
+});
+
+/** The title lines and the non-empty paragraphs of an ADR text (same shape as the ADR 0005 scanner). */
+function adrShape(text: string): { titles: number; paragraphs: string[] } {
+  const lines = text.split(/\r?\n/);
+  const titles = lines.filter((line) => line.startsWith('# ')).length;
+  const body = lines.filter((line) => !line.startsWith('# ')).join('\n');
+  const paragraphs = body
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph !== '');
+  return { titles, paragraphs };
+}
+
+describe('ADR 0006', () => {
+  it('the ADR scanner counts titles and paragraphs', () => {
+    expect(adrShape('# One\n\nA.\n\nB.\n')).toEqual({ titles: 1, paragraphs: ['A.', 'B.'] });
+    expect(adrShape('A.\n').titles).toBe(0);
+  });
+
+  it('ADR 0006 holds one title and at least one non-empty paragraph', () => {
+    const file = 'docs/adr/0006-routine-may-be-stretch-only.md';
+    expect(existsSync(path.join(root, file))).toBe(true);
+
+    const { titles, paragraphs } = adrShape(read(file));
+    expect(titles).toBe(1);
+    expect(paragraphs.length).toBeGreaterThanOrEqual(1);
   });
 });

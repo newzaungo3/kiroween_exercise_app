@@ -116,13 +116,13 @@ Ground rules for every task:
   - Run `npx tsc --noEmit`, `npx vitest --run`, `npm run build` and `npx playwright test` (the whole E2E_Suite, phone and laptop projects, long timeout). Never run `npm run dev`. All four must exit 0 with no test skipped and no `.only`, `.skip` or `.fixme` in any test file; the E2E_Suite must include the Smoke_Test, and every existing spec must keep passing. Fix every failure without loosening a check. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 9.5, 9.6, 11.5_
 
-- [ ] 10. Commit locally
-  - [-] 10.1 Ask the user, then commit
+- [x] 10. Commit locally
+  - [x] 10.1 Ask the user, then commit
     - Ask the user for permission before committing. Run `git status --short` and show the list. Stage each file of this ticket by its exact path: `tests/e2e/golden-path.spec.ts`, `tests/e2e/support/navigation.ts`, `tests/e2e/support/page-guard.ts`, `tests/e2e/support/progress.ts`, `tests/e2e/support/workout.ts`, `tests/unit/golden-path-rules.test.ts`, `package.json`, `.github/workflows/ci.yml`, `docs/adr/0005-ci-on-github-actions.md`, `readme.md`, `.kiro/steering/structure.md`, `.kiro/steering/tech.md` and the files of `.kiro/specs/golden-path-smoke-test/`; never `git add -A` or `git add .`; flag any file that looks like a secret or any unexpected change (for example in `package-lock.json` or under `src/`). Commit locally with a short message such as `Add the golden-path Smoke_Test and CI on every push (ticket 14)`. Never push and never amend
     - _Requirements: 9.4, 10.3, 11.5_
 
-- [ ] 11. First CI_Run on `main` (Builder task, done by the user, not the agent)
-  - [ ] 11.1 Push, check the first CI_Run on `main` and record its URL
+- [x] 11. First CI_Run on `main` (Builder task, done by the user, not the agent)
+  - [x] 11.1 Push, check the first CI_Run on `main` and record its URL
     - The Builder pushes the commit to `main` on GitHub, opens the Actions tab and checks that the first CI_Run on `main` that is not cancelled passes: Type_Check, Unit_Suite and the Smoke_Test in both projects. The Builder records the run URL under `## Comments` in `.scratch/spooky-coach-mvp/issues/14-golden-path-smoke-test.md`, together with any Linux-only fix made under the ground rules
     - If the CI_Run fails, the Builder downloads the `smoke-test-traces` artifact when present, and the fix goes through a new local commit (task 10.1 again) and a new push
     - The agent does not push or edit the ticket for this task; it stops and asks the user when this task is reached

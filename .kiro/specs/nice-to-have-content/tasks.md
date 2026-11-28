@@ -137,8 +137,8 @@ Ground rules for every task:
   - Run `npx tsc --noEmit`, `npx vitest --run` and `npm run build`. Never run `npm run dev`. All three must exit 0 with no test skipped and no `.only`, `.skip` or `.fixme` in any test file. Fix every failure without loosening a check. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: all_
 
-- [ ] 10. Commit locally
-  - [-] 10.1 Ask the user, then commit
+- [x] 10. Commit locally
+  - [x] 10.1 Ask the user, then commit
     - Ask the user for permission before committing. Run `git status --short` and show the list. Stage each file of this ticket by its exact path: `src/ui/strings.ts`, `src/catalog/exercises.ts`, `src/catalog/routines.ts`, `src/catalog/validate.ts`, `src/ui/routines/labels.ts`, `src/ui/routines/RoutineDetailScreen.tsx`, `tests/unit/catalog.test.ts`, `tests/unit/catalog-partition.test.ts`, `tests/unit/routine-length.test.ts`, `tests/unit/workout-slots.test.ts`, `tests/unit/workout-engine.test.ts` or `tests/unit/workout-outcome.test.ts` (whichever was edited in task 4.3), `tests/unit/routine-labels.test.ts`, `tests/unit/coach-assets.test.ts`, `tests/unit/repository-rules.test.ts`, `tests/unit/golden-path-rules.test.ts`, `docs/adr/0006-routine-may-be-stretch-only.md`, `CONTEXT.md`, `.kiro/steering/structure.md`, and the files of `.kiro/specs/nice-to-have-content/`; never `git add -A` or `git add .`; flag any file that looks unexpected (for example a change under `public/assets/` or `assets/`, which this ticket must never touch). Commit locally with a short message such as `Add Crypt Crunch, Zombie Burpee, a third Stretch and two Routines (ticket 15)`. Never push and never amend
     - _Requirements: all_
 

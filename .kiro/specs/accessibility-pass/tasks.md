@@ -230,8 +230,8 @@ Ground rules for every task:
   - Run `npx tsc --noEmit`, `npx vitest --run`, `npm run build` and `npx playwright test` (the whole suite, phone and laptop projects, long timeout, `--workers=1` if the machine struggles). Never run `npm run dev`. All four must exit 0 with no test skipped and no `.only` or `.skip` in any test file. Fix every failure in app code unless Requirement 11.10 allows the test change. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 11.9, 11.10_
 
-- [ ] 14. Commit locally
-  - [-] 14.1 Ask the user, then commit
+- [x] 14. Commit locally
+  - [x] 14.1 Ask the user, then commit
     - Ask the user for permission before committing. Run `git status --short` and show the list. Stage each changed or added file of this ticket by its exact path (including `package.json`, `package-lock.json` and `docs/accessibility-check.md`), never with `git add -A` or `git add .`; flag any file that looks like a secret. Commit locally with a short message such as `Close the accessibility gaps and add Site-wide checks (ticket 13)`. Never push and never amend
     - The ticket closes only after task 11.3 has recorded a row where every step and check passes (Requirement 10.10)
     - _Requirements: 10.10, 11.8_

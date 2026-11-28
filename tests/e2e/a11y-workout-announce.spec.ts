@@ -298,7 +298,14 @@ const finishedText = (): string => {
 
 /** Counts down to just before the target, then crosses it with the log running. */
 async function reachTarget(page: Page, seconds: number): Promise<LiveLog> {
-  await page.clock.runFor((seconds - 1) * 1_000);
+  // The installed clock also flows in real time, so a slow machine can cross the target early.
+  // Pause it first, then count down from what the timer shows. The pause lies 5 s ahead, because
+  // the clock keeps flowing between reading the page time and pausing, and pauseAt cannot go back.
+  const now = await page.evaluate(() => Date.now());
+  await page.clock.pauseAt(now + 5_000);
+  const remaining = await timerSeconds(page.getByRole('timer'));
+  expect(remaining, `only ${remaining} s of ${seconds} s left before the target`).toBeGreaterThan(1);
+  await page.clock.runFor((remaining - 1) * 1_000);
   await expect(page.getByRole('timer')).not.toHaveText('0:00');
   await startLiveLog(page);
   await page.clock.runFor(2_000);

@@ -305,6 +305,11 @@
         "executionId": "8164077e-c02b-439c-b05e-b220179f1053",
         "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
         "timestamp": 1795858900984
+      },
+      {
+        "executionId": "8164077e-c02b-439c-b05e-b220179f1053",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795858932653
       }
     ],
     "11.1 Push, check the first CI_Run on `main` and record its URL": [
@@ -312,6 +317,11 @@
         "executionId": "2a6dfaf5-1c75-412a-8ebe-92ac14e33389",
         "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
         "timestamp": 1795843751142
+      },
+      {
+        "executionId": "19284573-0195-40b4-bbc8-f7be3f4c8a42",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795859169331
       }
     ],
     "1. Shared_Helpers for the Smoke_Test": [
@@ -361,6 +371,20 @@
         "executionId": "2a6dfaf5-1c75-412a-8ebe-92ac14e33389",
         "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
         "timestamp": 1795849971515
+      }
+    ],
+    "10. Commit locally": [
+      {
+        "executionId": "8164077e-c02b-439c-b05e-b220179f1053",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795858932717
+      }
+    ],
+    "11. First CI_Run on `main` (Builder task, done by the user, not the agent)": [
+      {
+        "executionId": "19284573-0195-40b4-bbc8-f7be3f4c8a42",
+        "chatSessionId": "sess_2777af81-3d35-4bd1-8c48-e1fa0866e86c",
+        "timestamp": 1795859169380
       }
     ]
   }

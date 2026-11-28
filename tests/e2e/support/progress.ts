@@ -5,6 +5,7 @@
  * `coach` and `settings`; `seedVersion1`, `seedVersion2` and `seedVersion3`
  * write the older texts.
  */
+import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 import { findRoutine } from '@/catalog';
@@ -63,6 +64,20 @@ export async function blockStorageWrites(page: Page): Promise<void> {
 export function homeBalance(page: Page): Locator {
   const [before = '', after = ''] = en['home.candy.balance'].split('{candy}');
   return page.getByText(new RegExp(`^${escapeRegExp(before)}\\d+${escapeRegExp(after)}$`));
+}
+
+/**
+ * Reads the first whole number in the text of a Candy balance line, once the
+ * line is visible. Throws, naming the text, when the line holds no whole number.
+ */
+export async function readCandyBalance(line: Locator): Promise<number> {
+  await expect(line).toBeVisible();
+  const text = (await line.textContent()) ?? '';
+  const match = /\d+/.exec(text);
+  if (match === null) {
+    throw new Error(`The Candy balance line holds no whole number: "${text}".`);
+  }
+  return Number(match[0]);
 }
 
 /** The items of the History_Screen's list, newest first. */

@@ -26,6 +26,14 @@ export async function openPreparing(page: Page, routine: RoutineEntry): Promise<
   await expect(page.getByRole('button', { name: en['workout.start'] })).toBeVisible();
 }
 
+/**
+ * The Summary_Panel: the region named by its `summary.heading` heading. It
+ * covers the completed-Workout heading only, not `summary.heading.ended`.
+ */
+export function summaryPanel(page: Page): Locator {
+  return page.getByRole('region', { name: en['summary.heading'], exact: true });
+}
+
 /** Presses "Start the Workout" on the Preparing_Panel. */
 export async function startWorkout(page: Page): Promise<void> {
   await page.getByRole('button', { name: en['workout.start'] }).click();

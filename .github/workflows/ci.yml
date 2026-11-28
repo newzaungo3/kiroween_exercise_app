@@ -1,0 +1,61 @@
+# CI_Workflow (ADR 0005). On every push to every branch, one Ubuntu job runs
+# the Type_Check, the Unit_Suite and the golden-path Smoke_Test in the phone
+# and laptop projects. The whole E2E_Suite stays a Builder step before main.
+# No secret and no environment variable is used; the job only reads the
+# Repository.
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older CI_Run of that branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Type_Check, Unit_Suite and Smoke_Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the Repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 24 with the npm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies from package-lock.json
+        run: npm ci
+
+      - name: Turn off Next.js build telemetry
+        run: npx next telemetry disable
+
+      - name: Install Chromium and its system libraries for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Type_Check
+        run: npm run typecheck
+
+      - name: Unit_Suite
+        run: npm test
+
+      - name: Smoke_Test in the phone and laptop projects
+        id: smoke
+        run: npm run test:smoke
+
+      - name: Keep the Playwright traces of a failed Smoke_Test
+        if: failure() && steps.smoke.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-traces
+          path: test-results/
+          retention-days: 7

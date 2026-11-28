@@ -56,6 +56,7 @@ npm run dev            # dev server (manual)
 npm run build          # production build
 npx vitest --run       # unit/integration tests, single run
 npx playwright test    # E2E smoke test
+npm run test:smoke     # golden-path Smoke_Test, phone and laptop projects
 npx tsc --noEmit       # type check
 ```
 
@@ -67,4 +68,5 @@ npx tsc --noEmit       # type check
 - **Progress store** (in-memory adapter): Welcome gift granted exactly once; Unlock rejected on insufficient Candy with balance unchanged; Unlocks persist across reload (new store over the same storage); history append and order; checkpoint save and clear; schema version present.
 - **Catalog:** one test validates all shipped content against the invariants so bad content fails CI.
 - **Playwright smoke test (golden path):** open site → receive Welcome gift → start "Graveyard Shift" → confirm every Set → summary shows completed with bonus → Candy balance increases → Unlock witch hat.
+- **CI (ADR 0005):** GitHub Actions (`.github/workflows/ci.yml`) runs the type check, the unit tests and the Smoke_Test (`npm run test:smoke`) on every push to every branch. The whole E2E suite (`npx playwright test`) is a Builder step before merging to `main`.
 - Viewer and 3D assets are checked by eye on real devices, not automated tests.

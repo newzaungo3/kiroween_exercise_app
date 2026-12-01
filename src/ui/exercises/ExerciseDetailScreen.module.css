@@ -48,6 +48,18 @@
   overflow-wrap: anywhere;
 }
 
+/* Everyday name under the Spooky_Name: one short line, muted. Its block is
+   a whole number of px (1.5rem + 0.25rem), so the Viewer below keeps the same
+   sub-pixel offset as without the subtitle. */
+.subtitle {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
 /* Safety_Message in the Coach's voice. */
 .safety {
   margin-block: 1rem;

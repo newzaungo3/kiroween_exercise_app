@@ -9,7 +9,11 @@
  * stores nothing. Stretch pages use this same screen.
  *
  * DOM order equals visual order, so Tab order follows reading order
- * (Requirement 12.4). Every text comes from the Strings_Module.
+ * (Requirement 12.4). A one-line subtitle under the Spooky_Name gives the
+ * everyday name before the Viewer, so a beginner knows the movement at a
+ * glance; the full facts stay below the Safety_Message so the Play/Pause row
+ * still fits on the first phone screen (Requirement 12.6). Every text comes
+ * from the Strings_Module.
  */
 import Link from 'next/link';
 
@@ -46,6 +50,9 @@ export function ExerciseDetailScreen({ exercise }: ExerciseDetailScreenProps) {
         {backToListLabel(exercise.kind)}
       </Link>
       <h1 className={styles.title}>{exerciseName(exercise)}</h1>
+      <p className={styles.subtitle}>
+        {format('exercise.alsoKnownAs', { realName: t(exercise.realNameId) })}
+      </p>
       <WornCoachViewer key={exercise.id} exercise={exercise} />
       <section className={styles.safety} aria-labelledby="safety-heading">
         <h2 id="safety-heading" className={styles.safetyHeading}>

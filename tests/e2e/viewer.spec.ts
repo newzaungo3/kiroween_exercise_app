@@ -21,7 +21,7 @@ import { exercisePath } from '@/ui/exercises/labels';
 import { format, locales, type StringId, t } from '@/ui/strings';
 import { colors } from '@/ui/theme/tokens';
 
-import { settledPicture } from './support/pictures';
+import { canvasPicture, settledPicture } from './support/pictures';
 import { disableWebGL, waitForCoach } from './support/webgl';
 
 const en = locales.en;
@@ -361,14 +361,14 @@ test.describe('Viewer', () => {
     // Still paused (Requirement 8.6): the button still offers to play and the Coach holds its frame.
     await expect(viewerButton(page, 'viewer.play')).toBeVisible();
     await page.waitForTimeout(1_000);
-    const afterSpeed = await coachCanvas(page).screenshot();
+    const afterSpeed = await canvasPicture(page);
     expect(afterSpeed.equals(paused), 'the Coach stays on the paused frame after a speed change').toBe(true);
 
     // The new speed applies once playback resumes: the Coach moves again.
     await viewerButton(page, 'viewer.play').click();
     await expect(viewerButton(page, 'viewer.pause')).toBeVisible();
     await expect
-      .poll(async () => (await coachCanvas(page).screenshot()).equals(paused), {
+      .poll(async () => (await canvasPicture(page)).equals(paused), {
         message: 'the Coach moves again after Play',
         timeout: 10_000,
       })
@@ -676,7 +676,7 @@ test.describe('Viewer', () => {
       await expect(viewerButton(page, 'viewer.pause')).toHaveCount(0);
       const first = await settledPicture(page);
       await page.waitForTimeout(1_000);
-      expect((await coachCanvas(page).screenshot()).equals(first), 'the Coach does not move by itself').toBe(true);
+      expect((await canvasPicture(page)).equals(first), 'the Coach does not move by itself').toBe(true);
     });
 
     test('the Loading_State does not animate', async ({ page }) => {

@@ -68,6 +68,7 @@ const en = {
   'exercise.title': '{exercise} · Spooky Coach',
   'exercise.backToList': 'Back to Exercises',
   'exercise.backToStretches': 'Back to Stretches',
+  'exercise.alsoKnownAs': 'Also known as {realName}',
   'exercise.facts.targetReps': 'Target reps',
   'exercise.facts.targetSeconds': 'Target seconds',
   'exercise.facts.realName': 'Everyday name',

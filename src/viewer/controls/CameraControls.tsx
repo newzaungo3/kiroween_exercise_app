@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import type { CameraPreset } from '@/viewer/logic/orbit';
 import { t, type StringId } from '@/ui/strings';
 
+import { ControlGroup } from './ControlGroup';
 import styles from './controls.module.css';
 import {
   RotateLeftIcon,
@@ -87,7 +88,7 @@ function PadButton({ labelId, disabled, onClick, children }: PadButtonProps) {
 export function CameraControls({ disabled, onPreset, onRotate, onTilt, onZoom }: CameraControlsProps) {
   return (
     <div className={styles.controls} data-viewer-controls="camera">
-      <div className={styles.group} role="group" aria-label={t('viewer.views.label')}>
+      <ControlGroup labelId="viewer.views.label">
         {presets.map(({ preset, labelId, nameId }) => (
           <button
             key={preset}
@@ -100,8 +101,8 @@ export function CameraControls({ disabled, onPreset, onRotate, onTilt, onZoom }:
             {t(labelId)}
           </button>
         ))}
-      </div>
-      <div className={styles.group} role="group" aria-label={t('viewer.camera.label')}>
+      </ControlGroup>
+      <ControlGroup labelId="viewer.camera.label">
         <PadButton labelId="viewer.rotateLeft" disabled={disabled} onClick={() => onRotate('left')}>
           <RotateLeftIcon className={styles.icon} />
         </PadButton>
@@ -120,7 +121,7 @@ export function CameraControls({ disabled, onPreset, onRotate, onTilt, onZoom }:
         <PadButton labelId="viewer.zoomOut" disabled={disabled} onClick={() => onZoom('out')}>
           <ZoomOutIcon className={styles.icon} />
         </PadButton>
-      </div>
+      </ControlGroup>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import type { ViewerSnapshot } from '@/viewer/logic/controller';
 import { playbackSpeeds, type PlaybackSpeed } from '@/viewer/logic/playback';
 import { t, type StringId } from '@/ui/strings';
 
+import { ControlGroup } from './ControlGroup';
 import styles from './controls.module.css';
 import { CheckIcon, PauseIcon, PlayIcon } from './icons';
 
@@ -50,7 +51,7 @@ export function PlaybackControls({
         {playing ? <PauseIcon className={styles.icon} /> : <PlayIcon className={styles.icon} />}
         <span>{playing ? t('viewer.pause') : t('viewer.play')}</span>
       </button>
-      <div className={styles.group} role="group" aria-label={t('viewer.speed.label')}>
+      <ControlGroup labelId="viewer.speed.label">
         {playbackSpeeds.map((option) => {
           const selected = option === speed;
           return (
@@ -67,7 +68,7 @@ export function PlaybackControls({
             </button>
           );
         })}
-      </div>
+      </ControlGroup>
     </div>
   );
 }

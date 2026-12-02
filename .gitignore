@@ -21,3 +21,5 @@ playwright/.cache/
 CLAUDE.md
 skills-lock.json
 *.blend1
+# local-only demo video recorder
+scripts/demo/
